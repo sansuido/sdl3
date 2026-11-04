@@ -1,5 +1,11 @@
 # Changelog
 
+## [3.1.3] - 2026-11-04
+- SDL3-2026-11-01
+### Updated
+- Updated `sdl3_projects` (external repository).
+- Dart 3.13.7
+
 ## [3.1.2] - 2026-10-28
 - SDL3-2026-10-25
 ### Updated

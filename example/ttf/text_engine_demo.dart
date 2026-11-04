@@ -127,12 +127,10 @@ Future<int> main() async {
       ..clear();
 
     for (final subString in subStrings) {
-      // 修正: 戻り値を受け取るように変更
       final movedRect = subString.rect.toFloat().moveBy(renderOffset);
       renderer.boxColor(movedRect, const SdlxColor(0, 0, 0));
     }
     if (hoverSubString != null) {
-      // 修正: 戻り値を受け取るように変更
       final movedRect = hoverSubString.rect.toFloat().moveBy(renderOffset);
       renderer.boxColor(movedRect, const SdlxColor(64, 64, 64));
     }
