@@ -1,5 +1,10 @@
 # Changelog
 
+## [3.1.4] - 2026-11-10
+- SDL3-2026-11-08
+### Updated
+- Updated `sdl3_learnopengl` (external repository).
+
 ## [3.1.3] - 2026-11-04
 - SDL3-2026-11-01
 ### Updated

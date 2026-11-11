@@ -13,7 +13,7 @@ extension SdlJoystickEx on SdlJoystick {
   /// \since This function is available since SDL 3.2.0.
   ///
   /// ```c
-  /// extern SDL_DECLSPEC void SDLCALL SDL_LockJoysticks(void) SDL_ACQUIRE(SDL_event_lock)
+  /// extern SDL_DECLSPEC void SDLCALL SDL_LockJoysticks(void) SDL_ACQUIRE(SDL_joystick_lock)
   /// ```
   ///
   /// See also:
@@ -36,7 +36,7 @@ extension SdlJoystickEx on SdlJoystick {
   /// \since This function is available since SDL 3.6.0.
   ///
   /// ```c
-  /// extern SDL_DECLSPEC bool SDLCALL SDL_TryLockJoysticks(void) SDL_TRY_ACQUIRE(true, SDL_event_lock)
+  /// extern SDL_DECLSPEC bool SDLCALL SDL_TryLockJoysticks(void) SDL_TRY_ACQUIRE(true, SDL_joystick_lock)
   /// ```
   ///
   /// See also:
@@ -54,7 +54,7 @@ extension SdlJoystickEx on SdlJoystick {
   /// \since This function is available since SDL 3.2.0.
   ///
   /// ```c
-  /// extern SDL_DECLSPEC void SDLCALL SDL_UnlockJoysticks(void) SDL_RELEASE(SDL_event_lock)
+  /// extern SDL_DECLSPEC void SDLCALL SDL_UnlockJoysticks(void) SDL_RELEASE(SDL_joystick_lock)
   /// ```
   ///
   /// See also:
