@@ -1,5 +1,14 @@
 # Changelog
 
+## [3.1.5] - 2026-11-19
+- SDL3-2026-11-15
+### Added
+- Added official function. (sdlGetCurrentThreadName)
+### Fixed
+- Fixed operators. (SdlxFPoint, SdlxFRect)
+### Updated
+- Dart 3.14.0
+
 ## [3.1.4] - 2026-11-10
 - SDL3-2026-11-08
 ### Updated

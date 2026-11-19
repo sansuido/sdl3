@@ -10,6 +10,13 @@ class SdlxFPoint {
   final double y;
 
   static SdlxFPoint get zero => const SdlxFPoint(0, 0);
+  double get length => math.sqrt(x * x + y * y);
+  double get lengthSquared => x * x + y * y;
+  SdlxFPoint get normalized {
+    final len = length;
+    if (len == 0) return const SdlxFPoint(0, 0);
+    return this / len;
+  }
 
   SdlxPoint toInt() => SdlxPoint(x.toInt(), y.toInt());
 
@@ -43,10 +50,9 @@ class SdlxFPoint {
       SdlxFPoint(x + other.x, y + other.y);
   SdlxFPoint operator -(SdlxFPoint other) =>
       SdlxFPoint(x - other.x, y - other.y);
-  SdlxFPoint operator *(SdlxFPoint other) =>
-      SdlxFPoint(x * other.x, y * other.y);
-  SdlxFPoint operator /(SdlxFPoint other) =>
-      SdlxFPoint(x / other.x, y / other.y);
+  SdlxFPoint operator *(double scalar) => SdlxFPoint(x * scalar, y * scalar);
+  SdlxFPoint operator /(double scalar) => SdlxFPoint(x / scalar, y / scalar);
+  SdlxFPoint operator -() => SdlxFPoint(-x, -y);
 
   Pointer<SdlFPoint> toNative([Allocator allocator = ffi.calloc]) {
     final pointer = allocator<SdlFPoint>();

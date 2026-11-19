@@ -33,7 +33,11 @@ part of '../sdl_dialog.dart';
 /// valid at least until the callback is invoked.
 /// \param nfilters the number of filters. Ignored if filters is NULL.
 /// \param default_location the default folder or file to start the dialog at,
-/// may be NULL. Not all platforms support this option.
+/// may be NULL to use the platform default. A location
+/// ending in a path separator is a folder; otherwise
+/// the dialog starts in the folder before the last
+/// separator, with the rest as the default file name.
+/// Not all platforms support this option.
 /// \param allow_many if non-zero, the user will be allowed to select multiple
 /// entries. Not all platforms support this option.
 ///
@@ -114,7 +118,11 @@ void sdlxShowOpenFileDialog({
 /// valid at least until the callback is invoked.
 /// \param nfilters the number of filters. Ignored if filters is NULL.
 /// \param default_location the default folder or file to start the dialog at,
-/// may be NULL. Not all platforms support this option.
+/// may be NULL to use the platform default. A location
+/// ending in a path separator is a folder; otherwise
+/// the dialog starts in the folder before the last
+/// separator, with the rest as the default file name.
+/// Not all platforms support this option.
 ///
 /// \threadsafety This function should be called only from the main thread. The
 /// callback may be invoked from the same thread or from a
@@ -185,8 +193,9 @@ void sdlxShowSaveFileDialog({
 /// it will be invoked.
 /// \param window the window that the dialog should be modal for, may be NULL.
 /// Not all platforms support this option.
-/// \param default_location the default folder or file to start the dialog at,
-/// may be NULL. Not all platforms support this option.
+/// \param default_location the default folder to start the dialog at, may be
+/// NULL to use the platform default. Not all platforms
+/// support this option.
 /// \param allow_many if non-zero, the user will be allowed to select multiple
 /// entries. Not all platforms support this option.
 ///
@@ -240,7 +249,10 @@ void sdlxShowOpenFolderDialog({
 /// - `SDL_PROP_FILE_DIALOG_WINDOW_POINTER`: the window that the dialog should
 /// be modal for.
 /// - `SDL_PROP_FILE_DIALOG_LOCATION_STRING`: the default folder or file to
-/// start the dialog at.
+/// start the dialog at. A location ending in a path separator is a folder;
+/// otherwise the dialog starts in the folder before the last separator, with
+/// the rest as the default file name. For SDL_FILEDIALOG_OPENFOLDER, the
+/// location is always a folder.
 /// - `SDL_PROP_FILE_DIALOG_MANY_BOOLEAN`: true to allow the user to select
 /// more than one entry.
 /// - `SDL_PROP_FILE_DIALOG_TITLE_STRING`: the title for the dialog.

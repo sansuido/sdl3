@@ -17,10 +17,7 @@ class SdlxFRect {
     return SdlxFRect(left, top, width, height);
   }
 
-  factory SdlxFRect.fromCenter({
-    required SdlxFPoint center,
-    required SdlxFPoint size,
-  }) => SdlxFRect(
+  factory SdlxFRect.fromCenter(SdlxFPoint center, SdlxFPoint size) => SdlxFRect(
     center.x - size.x * 0.5,
     center.y - size.y * 0.5,
     size.x,
@@ -41,6 +38,13 @@ class SdlxFRect {
   SdlxFPoint get center => SdlxFPoint(x + w * 0.5, y + h * 0.5);
   SdlxFPoint get bottomRight => SdlxFPoint(right, bottom);
   SdlxFPoint get bottomLeft => SdlxFPoint(x, bottom);
+
+  SdlxFRect operator +(SdlxFPoint offset) =>
+      SdlxFRect(x + offset.x, y + offset.y, w, h);
+  SdlxFRect operator -(SdlxFPoint offset) =>
+      SdlxFRect(x - offset.x, y - offset.y, w, h);
+  SdlxFRect operator *(double scale) => SdlxFRect(x, y, w * scale, h * scale);
+  SdlxFRect operator /(double scale) => SdlxFRect(x, y, w / scale, h / scale);
 
   SdlxFRect copyWith({double? x, double? y, double? w, double? h}) =>
       SdlxFRect(x ?? this.x, y ?? this.y, w ?? this.w, h ?? this.h);
@@ -87,6 +91,19 @@ class SdlxFRect {
     pointer.ref.h = h;
     return pointer;
   }
+
+  bool containsPoint(SdlxFPoint point) =>
+      point.x >= x && point.x <= right && point.y >= y && point.y <= bottom;
+  bool intersects(SdlxFRect other) =>
+      x < other.right &&
+      right > other.x &&
+      y < other.bottom &&
+      bottom > other.y;
+  bool containsRect(SdlxFRect other) =>
+      other.x >= x &&
+      other.right <= right &&
+      other.y >= y &&
+      other.bottom <= bottom;
 
   SdlxFRect? intersection(SdlxFRect other) {
     final x0 = math.max(x, other.x);

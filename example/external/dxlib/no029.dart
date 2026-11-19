@@ -52,8 +52,7 @@ class Player {
     _y = y;
   }
 
-  SdlxFRect getRect() =>
-      SdlxFRect.fromCenter(center: SdlxFPoint(_x, _y), size: size);
+  SdlxFRect getRect() => SdlxFRect.fromCenter(SdlxFPoint(_x, _y), size);
 
   void update(Map map) {
     final wall = <int>[1];

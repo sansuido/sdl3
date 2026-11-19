@@ -81,8 +81,8 @@ int main() {
       renderer.textureRotated(
         lightTexture,
         dstrect: SdlxFRect.fromCenter(
-          center: SdlxFPoint(mouseState.x, mouseState.y),
-          size: size,
+          SdlxFPoint(mouseState.x, mouseState.y),
+          size,
         ),
         angle: angle,
       );
