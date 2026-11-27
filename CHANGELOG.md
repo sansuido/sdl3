@@ -1,5 +1,11 @@
 # Changelog
 
+## [3.1.6] - 2026-11-27
+- SDL3-2026-11-22
+### Added
+- Added official functions. (sdlGetCachePath, sdlSetRenderLogicalPresentationRect, sdlLoadTextureIo, sdlLoadTexture, sdlIsGooglePlayOnPc)
+- Added an allowExtendedFormats option to loadTexture ( or loadTextureIo ) to switch between SDL_LoadTexture and IMG_LoadTexture.
+
 ## [3.1.5] - 2026-11-19
 - SDL3-2026-11-15
 ### Added

@@ -1059,6 +1059,14 @@ Pointer<Pointer<SdlWindow>> sdlGetWindows(Pointer<Int32> count) {
 /// If SDL_WINDOW_METAL is specified on an OS that does not support Metal,
 /// SDL_CreateWindow() will fail.
 ///
+/// If SDL_WINDOW_TRANSPARENT is specified, the window contents are composited
+/// with the desktop using premultiplied alpha, so the color channels must
+/// already be multiplied by alpha. For example, white at 50% opacity is (128,
+/// 128, 128, 128), not (255, 255, 255, 128). With SDL_Renderer, clearing to
+/// transparent black and drawing with SDL_BLENDMODE_BLEND produces
+/// premultiplied output, but colors written with SDL_BLENDMODE_NONE or used
+/// with SDL_RenderClear() must be premultiplied by the application.
+///
 /// If you intend to use this window with an SDL_Renderer, you should use
 /// SDL_CreateWindowAndRenderer() instead of this function, to avoid window
 /// flicker.
@@ -4185,7 +4193,8 @@ bool sdlGlLoadLibrary(String? path) {
 /// \returns a pointer to the named OpenGL function. The returned pointer
 /// should be cast to the appropriate function signature.
 ///
-/// \threadsafety This function should only be called on the main thread.
+/// \threadsafety It is safe to call this function from any thread (as long as
+/// a unique GL context was made current for that thread).
 ///
 /// \since This function is available since SDL 3.2.0.
 ///
@@ -4228,7 +4237,8 @@ Pointer<NativeFunction<SdlFunctionPointer>> sdlGlGetProcAddress(String? proc) {
 /// \returns a pointer to the named EGL function. The returned pointer should
 /// be cast to the appropriate function signature.
 ///
-/// \threadsafety This function should only be called on the main thread.
+/// \threadsafety It is safe to call this function from any thread (as long as
+/// a unique GL context was made current for that thread).
 ///
 /// \since This function is available since SDL 3.2.0.
 ///
@@ -4298,7 +4308,8 @@ void sdlGlUnloadLibrary() {
 /// \param extension the name of the extension to check.
 /// \returns true if the extension is supported, false otherwise.
 ///
-/// \threadsafety This function should only be called on the main thread.
+/// \threadsafety It is safe to call this function from any thread (as long as
+/// a unique GL context was made current for that thread).
 ///
 /// \since This function is available since SDL 3.2.0.
 ///
@@ -4327,7 +4338,11 @@ bool sdlGlExtensionSupported(String? extension) {
 ///
 /// Reset all previously set OpenGL context attributes to their default values.
 ///
-/// \threadsafety This function should only be called on the main thread.
+/// SDL's GL attributes are global state, and while you can use related
+/// functions from any thread, you should only use them to prepare a single GL
+/// context at a time.
+///
+/// \threadsafety It is safe to call this function from any thread.
 ///
 /// \since This function is available since SDL 3.2.0.
 ///
@@ -4351,19 +4366,23 @@ void sdlGlResetAttributes() {
 }
 
 ///
-/// Set an OpenGL window attribute before window creation.
+/// Set an OpenGL window attribute before context creation.
 ///
 /// This function sets the OpenGL attribute `attr` to `value`. The requested
-/// attributes should be set before creating an OpenGL window. You should use
+/// attributes should be set before creating an OpenGL context. You should use
 /// SDL_GL_GetAttribute() to check the values after creating the OpenGL
 /// context, since the values obtained can differ from the requested ones.
+///
+/// SDL's GL attributes are global state, and while you can use related
+/// functions from any thread, you should only use them to prepare a single GL
+/// context at a time.
 ///
 /// \param attr an enum value specifying the OpenGL attribute to set.
 /// \param value the desired value for the attribute.
 /// \returns true on success or false on failure; call SDL_GetError() for more
 /// information.
 ///
-/// \threadsafety This function should only be called on the main thread.
+/// \threadsafety It is safe to call this function from any thread.
 ///
 /// \since This function is available since SDL 3.2.0.
 ///
@@ -4391,13 +4410,16 @@ bool sdlGlSetAttribute(int attr, int value) {
 ///
 /// Get the actual value for an attribute from the current context.
 ///
-/// \param attr an SDL_GLAttr enum value specifying the OpenGL attribute to
-/// get.
+/// SDL's GL attributes are global state, and while you can use related
+/// functions from any thread, you should only use them to prepare a single GL
+/// context at a time.
+///
+/// \param attr the OpenGL attribute to query.
 /// \param value a pointer filled in with the current value of `attr`.
 /// \returns true on success or false on failure; call SDL_GetError() for more
 /// information.
 ///
-/// \threadsafety This function should only be called on the main thread.
+/// \threadsafety It is safe to call this function from any thread.
 ///
 /// \since This function is available since SDL 3.2.0.
 ///
@@ -4467,7 +4489,14 @@ Pointer<SdlGlContext> sdlGlCreateContext(Pointer<SdlWindow> window) {
 }
 
 ///
-/// Set up an OpenGL context for rendering into an OpenGL window.
+/// Set the currently-active OpenGL context.
+///
+/// This function makes a GL context "current," in all the ways that term
+/// implies in OpenGL.
+///
+/// This is a per-thread state that specifies what context future calls into
+/// OpenGL will operate on. Beyond context creation work, you must have a
+/// current context for the thread before attempting to use OpenGL in any way.
 ///
 /// The context must have been created with a compatible window.
 ///
@@ -4476,7 +4505,8 @@ Pointer<SdlGlContext> sdlGlCreateContext(Pointer<SdlWindow> window) {
 /// \returns true on success or false on failure; call SDL_GetError() for more
 /// information.
 ///
-/// \threadsafety This function should only be called on the main thread.
+/// \threadsafety It is safe to call this function from any thread (as long as
+/// a unique GL context was created for that thread).
 ///
 /// \since This function is available since SDL 3.2.0.
 ///
@@ -4508,7 +4538,7 @@ bool sdlGlMakeCurrent(
 /// \returns the currently active OpenGL window on success or NULL on failure;
 /// call SDL_GetError() for more information.
 ///
-/// \threadsafety This function should only be called on the main thread.
+/// \threadsafety It is safe to call this function from any thread.
 ///
 /// \since This function is available since SDL 3.2.0.
 ///
@@ -4535,7 +4565,7 @@ Pointer<SdlWindow> sdlGlGetCurrentWindow() {
 /// \returns the currently active OpenGL context or NULL on failure; call
 /// SDL_GetError() for more information.
 ///
-/// \threadsafety This function should only be called on the main thread.
+/// \threadsafety It is safe to call this function from any thread.
 ///
 /// \since This function is available since SDL 3.2.0.
 ///
@@ -4564,7 +4594,7 @@ Pointer<SdlGlContext> sdlGlGetCurrentContext() {
 /// \returns the currently active EGL display or NULL on failure; call
 /// SDL_GetError() for more information.
 ///
-/// \threadsafety This function should only be called on the main thread.
+/// \threadsafety It is safe to call this function from any thread.
 ///
 /// \since This function is available since SDL 3.2.0.
 ///
@@ -4590,7 +4620,7 @@ Pointer<Void> sdlEglGetCurrentDisplay() {
 /// \returns the currently active EGL config or NULL on failure; call
 /// SDL_GetError() for more information.
 ///
-/// \threadsafety This function should only be called on the main thread.
+/// \threadsafety It is safe to call this function from any thread.
 ///
 /// \since This function is available since SDL 3.2.0.
 ///
@@ -4613,11 +4643,13 @@ Pointer<Void> sdlEglGetCurrentConfig() {
 ///
 /// Get the EGL surface associated with the window.
 ///
+/// This operates on the current GL context for the calling thread.
+///
 /// \param window the window to query.
 /// \returns the EGLSurface pointer associated with the window, or NULL on
 /// failure.
 ///
-/// \threadsafety This function should only be called on the main thread.
+/// \threadsafety It is safe to call this function from any thread.
 ///
 /// \since This function is available since SDL 3.2.0.
 ///
@@ -4646,6 +4678,10 @@ SdlEglSurface sdlEglGetWindowSurface(Pointer<SdlWindow> window) {
 ///
 /// NOTE: These callback pointers will be reset after SDL_GL_ResetAttributes.
 ///
+/// Note that this is global state, and while you can use related functions
+/// from any thread, you should only use them to prepare a single GL context at
+/// a time.
+///
 /// \param platformAttribCallback callback for attributes to pass to
 /// eglGetPlatformDisplay. May be NULL.
 /// \param surfaceAttribCallback callback for attributes to pass to
@@ -4654,7 +4690,7 @@ SdlEglSurface sdlEglGetWindowSurface(Pointer<SdlWindow> window) {
 /// eglCreateContext. May be NULL.
 /// \param userdata a pointer that is passed to the callbacks.
 ///
-/// \threadsafety This function should only be called on the main thread.
+/// \threadsafety It is safe to call this function from any thread.
 ///
 /// \since This function is available since SDL 3.2.0.
 ///
@@ -4710,7 +4746,7 @@ void sdlEglSetAttributeCallbacks(
 ///
 /// Adaptive vsync is implemented for some glX drivers with
 /// GLX_EXT_swap_control_tear, and for some Windows drivers with
-/// WGL_EXT_swap_control_tear.
+/// WGL_EXT_swap_control_tear. With EGL, EGL_EXT_swap_tearing_hint can be used.
 ///
 /// Read more on the Khronos wiki:
 /// https://www.khronos.org/opengl/wiki/Swap_Interval#Adaptive_Vsync
@@ -4720,7 +4756,8 @@ void sdlEglSetAttributeCallbacks(
 /// \returns true on success or false on failure; call SDL_GetError() for more
 /// information.
 ///
-/// \threadsafety This function should only be called on the main thread.
+/// \threadsafety It is safe to call this function from any thread (as long as
+/// a unique GL context was made current for that thread).
 ///
 /// \since This function is available since SDL 3.2.0.
 ///
@@ -4756,7 +4793,8 @@ bool sdlGlSetSwapInterval(int interval) {
 /// \returns true on success or false on failure; call SDL_GetError() for more
 /// information.
 ///
-/// \threadsafety This function should only be called on the main thread.
+/// \threadsafety It is safe to call this function from any thread (as long as
+/// a unique GL context was made current for that thread).
 ///
 /// \since This function is available since SDL 3.2.0.
 ///
@@ -4821,7 +4859,7 @@ bool sdlGlSwapWindow(Pointer<SdlWindow> window) {
 /// \returns true on success or false on failure; call SDL_GetError() for more
 /// information.
 ///
-/// \threadsafety This function should only be called on the main thread.
+/// \threadsafety It is safe to call this function from any thread.
 ///
 /// \since This function is available since SDL 3.2.0.
 ///

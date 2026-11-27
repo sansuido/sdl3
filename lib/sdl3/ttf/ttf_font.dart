@@ -530,7 +530,6 @@ extension TtfFontPointerEx on Pointer<TtfFont> {
   /// \since This function is available since SDL_ttf 3.0.0.
   ///
   /// \sa TTF_GetFontSize
-  /// \sa TTF_GetFontSizeDPI
   ///
   /// ```c
   /// extern SDL_DECLSPEC bool SDLCALL TTF_SetFontSizeDPI(TTF_Font *font, float ptsize, int hdpi, int vdpi)

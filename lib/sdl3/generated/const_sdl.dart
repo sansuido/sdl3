@@ -819,6 +819,8 @@ const SDL_HINT_APPLE_TV_CONTROLLER_UI_EVENTS =
     'SDL_APPLE_TV_CONTROLLER_UI_EVENTS';
 const SDL_HINT_APPLE_TV_REMOTE_ALLOW_ROTATION =
     'SDL_APPLE_TV_REMOTE_ALLOW_ROTATION';
+const SDL_HINT_APPLE_TV_REMOTE_SWIPE_GESTURES =
+    'SDL_APPLE_TV_REMOTE_SWIPE_GESTURES';
 const SDL_HINT_AUDIO_ALSA_DEFAULT_DEVICE = 'SDL_AUDIO_ALSA_DEFAULT_DEVICE';
 const SDL_HINT_AUDIO_ALSA_DEFAULT_PLAYBACK_DEVICE =
     'SDL_AUDIO_ALSA_DEFAULT_PLAYBACK_DEVICE';
@@ -847,6 +849,7 @@ const SDL_HINT_CAMERA_DRIVER = 'SDL_CAMERA_DRIVER';
 const SDL_HINT_CPU_FEATURE_MASK = 'SDL_CPU_FEATURE_MASK';
 const SDL_HINT_JOYSTICK_DIRECTINPUT = 'SDL_JOYSTICK_DIRECTINPUT';
 const SDL_HINT_FILE_DIALOG_DRIVER = 'SDL_FILE_DIALOG_DRIVER';
+const SDL_HINT_DBUS_PREFER_PORTALS = 'SDL_DBUS_PREFER_PORTALS';
 const SDL_HINT_DISPLAY_USABLE_BOUNDS = 'SDL_DISPLAY_USABLE_BOUNDS';
 const SDL_HINT_DOS_ALLOW_DIRECT_FRAMEBUFFER =
     'SDL_DOS_ALLOW_DIRECT_FRAMEBUFFER';
@@ -1052,6 +1055,7 @@ const SDL_HINT_SCREENSAVER_INHIBIT_ACTIVITY_NAME =
 const SDL_HINT_SHUTDOWN_DBUS_ON_QUIT = 'SDL_SHUTDOWN_DBUS_ON_QUIT';
 const SDL_HINT_STORAGE_TITLE_DRIVER = 'SDL_STORAGE_TITLE_DRIVER';
 const SDL_HINT_STORAGE_USER_DRIVER = 'SDL_STORAGE_USER_DRIVER';
+const SDL_HINT_TEXTINPUT_KEYBOARD_MARGIN = 'SDL_TEXTINPUT_KEYBOARD_MARGIN';
 const SDL_HINT_THREAD_FORCE_REALTIME_TIME_CRITICAL =
     'SDL_THREAD_FORCE_REALTIME_TIME_CRITICAL';
 const SDL_HINT_THREAD_PRIORITY_POLICY = 'SDL_THREAD_PRIORITY_POLICY';
@@ -1066,6 +1070,7 @@ const SDL_HINT_VIDEO_DRIVER = 'SDL_VIDEO_DRIVER';
 const SDL_HINT_VIDEO_DUMMY_SAVE_FRAMES = 'SDL_VIDEO_DUMMY_SAVE_FRAMES';
 const SDL_HINT_VIDEO_EGL_ALLOW_GETDISPLAY_FALLBACK =
     'SDL_VIDEO_EGL_ALLOW_GETDISPLAY_FALLBACK';
+const SDL_HINT_VIDEO_EGL_SWAP_TEARING_HINT = 'SDL_VIDEO_EGL_SWAP_TEARING_HINT';
 const SDL_HINT_VIDEO_FORCE_EGL = 'SDL_VIDEO_FORCE_EGL';
 const SDL_HINT_VIDEO_MAC_FULLSCREEN_SPACES = 'SDL_VIDEO_MAC_FULLSCREEN_SPACES';
 const SDL_HINT_VIDEO_MAC_FULLSCREEN_MENU_VISIBILITY =
@@ -1269,6 +1274,8 @@ const SDL_PROP_TEXTINPUT_TITLE_STRING = 'SDL.textinput.title';
 const SDL_PROP_TEXTINPUT_PLACEHOLDER_STRING = 'SDL.textinput.placeholder';
 const SDL_PROP_TEXTINPUT_DEFAULT_TEXT_STRING = 'SDL.textinput.default_text';
 const SDL_PROP_TEXTINPUT_MAX_LENGTH_NUMBER = 'SDL.textinput.max_length';
+const SDL_PROP_TEXTINPUT_KEYBOARD_MARGIN_NUMBER =
+    'SDL.textinput.keyboard_margin';
 const SDL_PROP_TEXTINPUT_ANDROID_INPUTTYPE_NUMBER =
     'SDL.textinput.android.inputtype';
 const SDL_PROP_TEXTINPUT_OPENHARMONY_INPUTTYPE_NUMBER =
@@ -2060,6 +2067,7 @@ const SDL_LOGICAL_PRESENTATION_STRETCH = 1;
 const SDL_LOGICAL_PRESENTATION_LETTERBOX = 2;
 const SDL_LOGICAL_PRESENTATION_OVERSCAN = 3;
 const SDL_LOGICAL_PRESENTATION_INTEGER_SCALE = 4;
+const SDL_LOGICAL_PRESENTATION_CUSTOM = 5;
 const SDL_PROP_RENDERER_CREATE_NAME_STRING = 'SDL.renderer.create.name';
 const SDL_PROP_RENDERER_CREATE_WINDOW_POINTER = 'SDL.renderer.create.window';
 const SDL_PROP_RENDERER_CREATE_SURFACE_POINTER = 'SDL.renderer.create.surface';
@@ -2071,10 +2079,16 @@ const SDL_PROP_RENDERER_CREATE_GPU_DEVICE_POINTER =
     'SDL.renderer.create.gpu.device';
 const SDL_PROP_RENDERER_CREATE_GPU_SHADERS_SPIRV_BOOLEAN =
     'SDL.renderer.create.gpu.shaders_spirv';
+const SDL_PROP_RENDERER_CREATE_GPU_SHADERS_DXBC_BOOLEAN =
+    'SDL.renderer.create.gpu.shaders_dxbc';
 const SDL_PROP_RENDERER_CREATE_GPU_SHADERS_DXIL_BOOLEAN =
     'SDL.renderer.create.gpu.shaders_dxil';
 const SDL_PROP_RENDERER_CREATE_GPU_SHADERS_MSL_BOOLEAN =
     'SDL.renderer.create.gpu.shaders_msl';
+const SDL_PROP_RENDERER_CREATE_GPU_SHADERS_METALLIB_BOOLEAN =
+    'SDL.renderer.create.gpu.shaders_metallib';
+const SDL_PROP_RENDERER_CREATE_GPU_SHADERS_PRIVATE_BOOLEAN =
+    'SDL.renderer.create.gpu.shaders_private';
 const SDL_PROP_RENDERER_CREATE_METAL_DEVICE_POINTER =
     'SDL.renderer.create.metal.device';
 const SDL_PROP_RENDERER_CREATE_METAL_COMMAND_QUEUE_POINTER =
@@ -2255,7 +2269,7 @@ const SDL_RENDERER_VSYNC_ADAPTIVE = -1;
 const SDL_DEBUG_TEXT_FONT_CHARACTER_SIZE = 8;
 //const SDL_revision_h_ = ;
 const SDL_REVISION =
-    'SDL-3.5.0-release-3.4.0-1837-gfda4ece27 (" SDL_VENDOR_INFO ")';
+    'SDL-3.5.0-release-3.4.0-1980-gc8da17969 (" SDL_VENDOR_INFO ")';
 //const SDL_scancode_h_ = ;
 const SDL_SCANCODE_UNKNOWN = 0;
 const SDL_SCANCODE_A = 4;
@@ -3920,6 +3934,8 @@ class SdlkHint {
       SDL_HINT_APPLE_TV_CONTROLLER_UI_EVENTS;
   static const appleTvRemoteAllowRotation =
       SDL_HINT_APPLE_TV_REMOTE_ALLOW_ROTATION;
+  static const appleTvRemoteSwipeGestures =
+      SDL_HINT_APPLE_TV_REMOTE_SWIPE_GESTURES;
   static const audioAlsaDefaultDevice = SDL_HINT_AUDIO_ALSA_DEFAULT_DEVICE;
   static const audioAlsaDefaultPlaybackDevice =
       SDL_HINT_AUDIO_ALSA_DEFAULT_PLAYBACK_DEVICE;
@@ -3948,6 +3964,7 @@ class SdlkHint {
   static const cpuFeatureMask = SDL_HINT_CPU_FEATURE_MASK;
   static const joystickDirectinput = SDL_HINT_JOYSTICK_DIRECTINPUT;
   static const fileDialogDriver = SDL_HINT_FILE_DIALOG_DRIVER;
+  static const dbusPreferPortals = SDL_HINT_DBUS_PREFER_PORTALS;
   static const displayUsableBounds = SDL_HINT_DISPLAY_USABLE_BOUNDS;
   static const dosAllowDirectFramebuffer =
       SDL_HINT_DOS_ALLOW_DIRECT_FRAMEBUFFER;
@@ -4153,6 +4170,7 @@ class SdlkHint {
   static const shutdownDbusOnQuit = SDL_HINT_SHUTDOWN_DBUS_ON_QUIT;
   static const storageTitleDriver = SDL_HINT_STORAGE_TITLE_DRIVER;
   static const storageUserDriver = SDL_HINT_STORAGE_USER_DRIVER;
+  static const textinputKeyboardMargin = SDL_HINT_TEXTINPUT_KEYBOARD_MARGIN;
   static const threadForceRealtimeTimeCritical =
       SDL_HINT_THREAD_FORCE_REALTIME_TIME_CRITICAL;
   static const threadPriorityPolicy = SDL_HINT_THREAD_PRIORITY_POLICY;
@@ -4167,6 +4185,7 @@ class SdlkHint {
   static const videoDummySaveFrames = SDL_HINT_VIDEO_DUMMY_SAVE_FRAMES;
   static const videoEglAllowGetdisplayFallback =
       SDL_HINT_VIDEO_EGL_ALLOW_GETDISPLAY_FALLBACK;
+  static const videoEglSwapTearingHint = SDL_HINT_VIDEO_EGL_SWAP_TEARING_HINT;
   static const videoForceEgl = SDL_HINT_VIDEO_FORCE_EGL;
   static const videoMacFullscreenSpaces = SDL_HINT_VIDEO_MAC_FULLSCREEN_SPACES;
   static const videoMacFullscreenMenuVisibility =
@@ -4398,6 +4417,7 @@ class SdlkPropTextinput {
   static const placeholderString = SDL_PROP_TEXTINPUT_PLACEHOLDER_STRING;
   static const defaultTextString = SDL_PROP_TEXTINPUT_DEFAULT_TEXT_STRING;
   static const maxLengthNumber = SDL_PROP_TEXTINPUT_MAX_LENGTH_NUMBER;
+  static const keyboardMarginNumber = SDL_PROP_TEXTINPUT_KEYBOARD_MARGIN_NUMBER;
   static const androidInputtypeNumber =
       SDL_PROP_TEXTINPUT_ANDROID_INPUTTYPE_NUMBER;
   static const openharmonyInputtypeNumber =
@@ -5159,6 +5179,7 @@ class SdlkLogicalPresentation {
   static const letterbox = SDL_LOGICAL_PRESENTATION_LETTERBOX;
   static const overscan = SDL_LOGICAL_PRESENTATION_OVERSCAN;
   static const integerScale = SDL_LOGICAL_PRESENTATION_INTEGER_SCALE;
+  static const custom = SDL_LOGICAL_PRESENTATION_CUSTOM;
 }
 
 /// {@category render}
@@ -5174,10 +5195,16 @@ class SdlkPropRenderer {
       SDL_PROP_RENDERER_CREATE_GPU_DEVICE_POINTER;
   static const createGpuShadersSpirvBoolean =
       SDL_PROP_RENDERER_CREATE_GPU_SHADERS_SPIRV_BOOLEAN;
+  static const createGpuShadersDxbcBoolean =
+      SDL_PROP_RENDERER_CREATE_GPU_SHADERS_DXBC_BOOLEAN;
   static const createGpuShadersDxilBoolean =
       SDL_PROP_RENDERER_CREATE_GPU_SHADERS_DXIL_BOOLEAN;
   static const createGpuShadersMslBoolean =
       SDL_PROP_RENDERER_CREATE_GPU_SHADERS_MSL_BOOLEAN;
+  static const createGpuShadersMetallibBoolean =
+      SDL_PROP_RENDERER_CREATE_GPU_SHADERS_METALLIB_BOOLEAN;
+  static const createGpuShadersPrivateBoolean =
+      SDL_PROP_RENDERER_CREATE_GPU_SHADERS_PRIVATE_BOOLEAN;
   static const createMetalDevicePointer =
       SDL_PROP_RENDERER_CREATE_METAL_DEVICE_POINTER;
   static const createMetalCommandQueuePointer =

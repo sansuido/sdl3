@@ -44,7 +44,16 @@ extension SdlRendererPointerFromImageEx on Pointer<SdlRenderer> {
   /// - [IMG_LoadTexture - SDL3 Wiki](https://wiki.libsdl.org/SDL3/IMG_LoadTexture)
   ///
   /// {@category image}
-  Pointer<SdlTexture> loadTexture(String file) => imgLoadTexture(this, file);
+  Pointer<SdlTexture> loadTexture(
+    String file, {
+    bool allowExtendedFormats = false,
+  }) {
+    if (allowExtendedFormats) {
+      return imgLoadTexture(this, file);
+    } else {
+      return sdlLoadTexture(this, file);
+    }
+  }
 
   ///
   /// Load an image from an SDL data source into a texture.
@@ -101,7 +110,14 @@ extension SdlRendererPointerFromImageEx on Pointer<SdlRenderer> {
   Pointer<SdlTexture> loadTextureIo(
     Pointer<SdlIoStream> src, {
     bool closeio = false,
-  }) => imgLoadTextureIo(this, src, closeio);
+    bool allowExtendedFormats = false,
+  }) {
+    if (allowExtendedFormats) {
+      return imgLoadTextureIo(this, src, closeio);
+    } else {
+      return sdlLoadTextureIo(this, src, closeio);
+    }
+  }
 
   ///
   /// Load an image from an SDL data source into a texture.

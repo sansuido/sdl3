@@ -1163,13 +1163,16 @@ bool sdlxShowWindowSystemMenu(Pointer<SdlWindow> window, SdlxPoint position) =>
 ///
 /// Get the actual value for an attribute from the current context.
 ///
-/// \param attr an SDL_GLAttr enum value specifying the OpenGL attribute to
-/// get.
+/// SDL's GL attributes are global state, and while you can use related
+/// functions from any thread, you should only use them to prepare a single GL
+/// context at a time.
+///
+/// \param attr the OpenGL attribute to query.
 /// \param value a pointer filled in with the current value of `attr`.
 /// \returns true on success or false on failure; call SDL_GetError() for more
 /// information.
 ///
-/// \threadsafety This function should only be called on the main thread.
+/// \threadsafety It is safe to call this function from any thread.
 ///
 /// \since This function is available since SDL 3.2.0.
 ///

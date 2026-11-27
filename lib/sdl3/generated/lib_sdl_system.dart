@@ -510,6 +510,29 @@ bool sdlIsDeXMode() {
 }
 
 ///
+/// Query if the application is running on Google Play Games on PC
+///
+/// \returns true if this is Google Play Games on PC, false otherwise.
+///
+/// \threadsafety It is safe to call this function from any thread.
+///
+/// \since This function is available since SDL 3.6.0.
+///
+/// ```c
+/// extern SDL_DECLSPEC bool SDLCALL SDL_IsGooglePlayOnPC(void)
+/// ```
+///
+/// See also:
+/// - [SDL_IsGooglePlayOnPC - SDL3 Wiki](https://wiki.libsdl.org/SDL3/SDL_IsGooglePlayOnPC)
+///
+/// {@category system}
+bool sdlIsGooglePlayOnPc() {
+  final sdlIsGooglePlayOnPcLookupFunction = _libSdl
+      .lookupFunction<Bool Function(), bool Function()>('SDL_IsGooglePlayOnPC');
+  return sdlIsGooglePlayOnPcLookupFunction();
+}
+
+///
 /// Trigger the Android system back button behavior.
 ///
 /// \threadsafety It is safe to call this function from any thread.
@@ -1157,6 +1180,9 @@ String? sdlGetDeviceFormFactorName(int formFactor) {
 
 ///
 /// Get the application sandbox environment, if any.
+///
+/// Note that a sandbox type of `SDL_SANDBOX_UNKNOWN_CONTAINER` does not
+/// necessarily imply that the container acts a security boundry.
 ///
 /// \returns the application sandbox environment or SDL_SANDBOX_NONE if the
 /// application is not running in a sandbox environment.

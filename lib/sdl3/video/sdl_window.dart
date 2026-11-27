@@ -66,6 +66,14 @@ extension SdlWindowEx on SdlWindow {
   /// If SDL_WINDOW_METAL is specified on an OS that does not support Metal,
   /// SDL_CreateWindow() will fail.
   ///
+  /// If SDL_WINDOW_TRANSPARENT is specified, the window contents are composited
+  /// with the desktop using premultiplied alpha, so the color channels must
+  /// already be multiplied by alpha. For example, white at 50% opacity is (128,
+  /// 128, 128, 128), not (255, 255, 255, 128). With SDL_Renderer, clearing to
+  /// transparent black and drawing with SDL_BLENDMODE_BLEND produces
+  /// premultiplied output, but colors written with SDL_BLENDMODE_NONE or used
+  /// with SDL_RenderClear() must be premultiplied by the application.
+  ///
   /// If you intend to use this window with an SDL_Renderer, you should use
   /// SDL_CreateWindowAndRenderer() instead of this function, to avoid window
   /// flicker.
@@ -2425,7 +2433,14 @@ extension SdlWindowPointerEx on Pointer<SdlWindow> {
   Pointer<SdlGlContext> glCreateContext() => sdlGlCreateContext(this);
 
   ///
-  /// Set up an OpenGL context for rendering into an OpenGL window.
+  /// Set the currently-active OpenGL context.
+  ///
+  /// This function makes a GL context "current," in all the ways that term
+  /// implies in OpenGL.
+  ///
+  /// This is a per-thread state that specifies what context future calls into
+  /// OpenGL will operate on. Beyond context creation work, you must have a
+  /// current context for the thread before attempting to use OpenGL in any way.
   ///
   /// The context must have been created with a compatible window.
   ///
@@ -2434,7 +2449,8 @@ extension SdlWindowPointerEx on Pointer<SdlWindow> {
   /// \returns true on success or false on failure; call SDL_GetError() for more
   /// information.
   ///
-  /// \threadsafety This function should only be called on the main thread.
+  /// \threadsafety It is safe to call this function from any thread (as long as
+  /// a unique GL context was created for that thread).
   ///
   /// \since This function is available since SDL 3.2.0.
   ///
@@ -2454,11 +2470,13 @@ extension SdlWindowPointerEx on Pointer<SdlWindow> {
   ///
   /// Get the EGL surface associated with the window.
   ///
+  /// This operates on the current GL context for the calling thread.
+  ///
   /// \param window the window to query.
   /// \returns the EGLSurface pointer associated with the window, or NULL on
   /// failure.
   ///
-  /// \threadsafety This function should only be called on the main thread.
+  /// \threadsafety It is safe to call this function from any thread.
   ///
   /// \since This function is available since SDL 3.2.0.
   ///

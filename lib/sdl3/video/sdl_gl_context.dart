@@ -8,7 +8,7 @@ extension SdlGlContextPointerEx on Pointer<SdlGlContext> {
   /// \returns true on success or false on failure; call SDL_GetError() for more
   /// information.
   ///
-  /// \threadsafety This function should only be called on the main thread.
+  /// \threadsafety It is safe to call this function from any thread.
   ///
   /// \since This function is available since SDL 3.2.0.
   ///
