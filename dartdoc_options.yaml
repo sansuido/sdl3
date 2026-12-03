@@ -137,6 +137,8 @@ dartdoc:
       markdown: doc/video.md
     'vulkan':
       markdown: doc/vulkan.md
+    'wgpu':
+      markdown: doc/wgpu.md
   categoryOrder: [
     'image',
     'mixer',
@@ -206,5 +208,6 @@ dartdoc:
     'tray',
     'version',
     'vulkan',
+    'wgpu',
    ]
 

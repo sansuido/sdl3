@@ -577,6 +577,7 @@ const SDL_GPU_SHADERFORMAT_DXBC = 1 << 2;
 const SDL_GPU_SHADERFORMAT_DXIL = 1 << 3;
 const SDL_GPU_SHADERFORMAT_MSL = 1 << 4;
 const SDL_GPU_SHADERFORMAT_METALLIB = 1 << 5;
+const SDL_GPU_SHADERFORMAT_WGSL = 1 << 6;
 const SDL_GPU_VERTEXELEMENTFORMAT_INVALID = 0;
 const SDL_GPU_VERTEXELEMENTFORMAT_INT = 1;
 const SDL_GPU_VERTEXELEMENTFORMAT_INT2 = 2;
@@ -701,6 +702,8 @@ const SDL_PROP_GPU_DEVICE_CREATE_SHADERS_MSL_BOOLEAN =
     'SDL.gpu.device.create.shaders.msl';
 const SDL_PROP_GPU_DEVICE_CREATE_SHADERS_METALLIB_BOOLEAN =
     'SDL.gpu.device.create.shaders.metallib';
+const SDL_PROP_GPU_DEVICE_CREATE_SHADERS_WGSL_BOOLEAN =
+    'SDL.gpu.device.create.shaders.wgsl';
 const SDL_PROP_GPU_DEVICE_CREATE_D3D12_ALLOW_FEWER_RESOURCE_SLOTS_BOOLEAN =
     'SDL.gpu.device.create.d3d12.allowtier1resourcebinding';
 const SDL_PROP_GPU_DEVICE_CREATE_D3D12_SEMANTIC_NAME_STRING =
@@ -2269,7 +2272,7 @@ const SDL_RENDERER_VSYNC_ADAPTIVE = -1;
 const SDL_DEBUG_TEXT_FONT_CHARACTER_SIZE = 8;
 //const SDL_revision_h_ = ;
 const SDL_REVISION =
-    'SDL-3.5.0-release-3.4.0-1980-gc8da17969 (" SDL_VENDOR_INFO ")';
+    'SDL-3.5.0-release-3.4.0-2055-g3b9070fc1 (" SDL_VENDOR_INFO ")';
 //const SDL_scancode_h_ = ;
 const SDL_SCANCODE_UNKNOWN = 0;
 const SDL_SCANCODE_A = 4;
@@ -2808,6 +2811,7 @@ const SDL_WINDOW_TOOLTIP = 0x0000000000040000;
 const SDL_WINDOW_POPUP_MENU = 0x0000000000080000;
 const SDL_WINDOW_KEYBOARD_GRABBED = 0x0000000000100000;
 const SDL_WINDOW_FILL_DOCUMENT = 0x0000000000200000;
+const SDL_WINDOW_MOUSE_PASSTHROUGH = 0x0000000000400000;
 const SDL_WINDOW_VULKAN = 0x0000000010000000;
 const SDL_WINDOW_METAL = 0x0000000020000000;
 const SDL_WINDOW_TRANSPARENT = 0x0000000040000000;
@@ -2898,6 +2902,8 @@ const SDL_PROP_WINDOW_CREATE_MINIMIZED_BOOLEAN = 'SDL.window.create.minimized';
 const SDL_PROP_WINDOW_CREATE_MODAL_BOOLEAN = 'SDL.window.create.modal';
 const SDL_PROP_WINDOW_CREATE_MOUSE_GRABBED_BOOLEAN =
     'SDL.window.create.mouse_grabbed';
+const SDL_PROP_WINDOW_CREATE_MOUSE_PASSTHROUGH_BOOLEAN =
+    'SDL.window.create.mouse_passthrough';
 const SDL_PROP_WINDOW_CREATE_OPENGL_BOOLEAN = 'SDL.window.create.opengl';
 const SDL_PROP_WINDOW_CREATE_PARENT_POINTER = 'SDL.window.create.parent';
 const SDL_PROP_WINDOW_CREATE_RESIZABLE_BOOLEAN = 'SDL.window.create.resizable';
@@ -3025,6 +3031,8 @@ const SDL_HITTEST_RESIZE_LEFT = 9;
 //const NO_SDL_VULKAN_TYPEDEFS = ;
 //const VK_DEFINE_HANDLE = (object) typedef struct object##_T* object;;
 //const VK_DEFINE_NON_DISPATCHABLE_HANDLE = (object) typedef struct object##_T *object;;
+//const SDL_wgpu_h_ = ;
+//const WGPU_OBJECT_ATTRIBUTE = (object) typedef struct object##Impl *object;;
 /// {@category assert}
 class SdlkAssertion {
   static const retry = SDL_ASSERTION_RETRY;
@@ -3618,6 +3626,7 @@ class SdlkGpuShaderformat {
   static const dxil = SDL_GPU_SHADERFORMAT_DXIL;
   static const msl = SDL_GPU_SHADERFORMAT_MSL;
   static const metallib = SDL_GPU_SHADERFORMAT_METALLIB;
+  static const wgsl = SDL_GPU_SHADERFORMAT_WGSL;
 }
 
 /// {@category gpu}
@@ -3808,6 +3817,8 @@ class SdlkPropGpu {
       SDL_PROP_GPU_DEVICE_CREATE_SHADERS_MSL_BOOLEAN;
   static const deviceCreateShadersMetallibBoolean =
       SDL_PROP_GPU_DEVICE_CREATE_SHADERS_METALLIB_BOOLEAN;
+  static const deviceCreateShadersWgslBoolean =
+      SDL_PROP_GPU_DEVICE_CREATE_SHADERS_WGSL_BOOLEAN;
   static const deviceCreateD3D12AllowFewerResourceSlotsBoolean =
       SDL_PROP_GPU_DEVICE_CREATE_D3D12_ALLOW_FEWER_RESOURCE_SLOTS_BOOLEAN;
   static const deviceCreateD3D12SemanticNameString =
@@ -5807,6 +5818,7 @@ class SdlkWindow {
   static const popupMenu = SDL_WINDOW_POPUP_MENU;
   static const keyboardGrabbed = SDL_WINDOW_KEYBOARD_GRABBED;
   static const fillDocument = SDL_WINDOW_FILL_DOCUMENT;
+  static const mousePassthrough = SDL_WINDOW_MOUSE_PASSTHROUGH;
   static const vulkan = SDL_WINDOW_VULKAN;
   static const metal = SDL_WINDOW_METAL;
   static const transparent = SDL_WINDOW_TRANSPARENT;
@@ -5919,6 +5931,8 @@ class SdlkPropWindow {
   static const createModalBoolean = SDL_PROP_WINDOW_CREATE_MODAL_BOOLEAN;
   static const createMouseGrabbedBoolean =
       SDL_PROP_WINDOW_CREATE_MOUSE_GRABBED_BOOLEAN;
+  static const createMousePassthroughBoolean =
+      SDL_PROP_WINDOW_CREATE_MOUSE_PASSTHROUGH_BOOLEAN;
   static const createOpenglBoolean = SDL_PROP_WINDOW_CREATE_OPENGL_BOOLEAN;
   static const createParentPointer = SDL_PROP_WINDOW_CREATE_PARENT_POINTER;
   static const createResizableBoolean =

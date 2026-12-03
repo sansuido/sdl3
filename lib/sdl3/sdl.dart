@@ -30,12 +30,14 @@ typedef SdlEglSurface = Pointer<Void>;
 // lib_sdl_vulkan.dart
 final class VkInstanceT extends Opaque {}
 
+typedef VkInstance = Pointer<VkInstanceT>;
+
 final class VkPhysicalDeviceT extends Opaque {}
 
-final class VkSurfaceKHRT extends Opaque {}
+typedef VkSurfaceKhr = Pointer<VkSurfaceKhrT>;
+
+final class VkSurfaceKhrT extends Opaque {}
+
+typedef VkPhysicalDevice = Pointer<VkPhysicalDeviceT>;
 
 final class VkAllocationCallbacks extends Opaque {}
-
-typedef VkInstance = Pointer<VkInstanceT>;
-typedef VkSurfaceKHR = Pointer<VkSurfaceKHRT>;
-typedef VkPhysicalDevice = Pointer<VkPhysicalDeviceT>;

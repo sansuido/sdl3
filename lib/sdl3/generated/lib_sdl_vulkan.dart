@@ -219,7 +219,7 @@ bool sdlVulkanCreateSurface(
   Pointer<SdlWindow> window,
   VkInstance instance,
   Pointer<VkAllocationCallbacks> allocator,
-  Pointer<VkSurfaceKHR> surface,
+  Pointer<VkSurfaceKhr> surface,
 ) {
   final sdlVulkanCreateSurfaceLookupFunction = _libSdl
       .lookupFunction<
@@ -227,13 +227,13 @@ bool sdlVulkanCreateSurface(
           Pointer<SdlWindow> window,
           VkInstance instance,
           Pointer<VkAllocationCallbacks> allocator,
-          Pointer<VkSurfaceKHR> surface,
+          Pointer<VkSurfaceKhr> surface,
         ),
         bool Function(
           Pointer<SdlWindow> window,
           VkInstance instance,
           Pointer<VkAllocationCallbacks> allocator,
-          Pointer<VkSurfaceKHR> surface,
+          Pointer<VkSurfaceKhr> surface,
         )
       >('SDL_Vulkan_CreateSurface');
   return sdlVulkanCreateSurfaceLookupFunction(
@@ -277,19 +277,19 @@ bool sdlVulkanCreateSurface(
 /// {@category vulkan}
 void sdlVulkanDestroySurface(
   VkInstance instance,
-  VkSurfaceKHR surface,
+  VkSurfaceKhr surface,
   Pointer<VkAllocationCallbacks> allocator,
 ) {
   final sdlVulkanDestroySurfaceLookupFunction = _libSdl
       .lookupFunction<
         Void Function(
           VkInstance instance,
-          VkSurfaceKHR surface,
+          VkSurfaceKhr surface,
           Pointer<VkAllocationCallbacks> allocator,
         ),
         void Function(
           VkInstance instance,
-          VkSurfaceKHR surface,
+          VkSurfaceKhr surface,
           Pointer<VkAllocationCallbacks> allocator,
         )
       >('SDL_Vulkan_DestroySurface');

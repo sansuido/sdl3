@@ -65,3 +65,4 @@ export 'sdl3/sdl_ttf.dart';
 export 'sdl3/sdl_version.dart';
 export 'sdl3/sdl_video.dart';
 export 'sdl3/sdl_vulkan.dart';
+export 'sdl3/sdl_wgpu.dart';

@@ -36,6 +36,6 @@ extension SdlWindowPointerFromVulkanEx on Pointer<SdlWindow> {
   bool createSurface(
     VkInstance instance,
     Pointer<VkAllocationCallbacks> allocator,
-    Pointer<VkSurfaceKHR> surface,
+    Pointer<VkSurfaceKhr> surface,
   ) => sdlVulkanCreateSurface(this, instance, allocator, surface);
 }

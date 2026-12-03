@@ -197,11 +197,25 @@ part of '../sdl_gpu.dart';
 ///
 /// ---
 ///
-/// There are optional properties that can be provided through `props`. These
-/// are the supported properties:
+/// **WGSL (WebGPU Shading Language)**
 ///
-/// - `SDL_PROP_GPU_COMPUTEPIPELINE_CREATE_NAME_STRING`: a name that can be
-/// displayed in debugging tools.
+/// For WGSL, use the following order: - 0: Sampled textures, followed by
+/// read-only storage textures, followed by read-only storage buffers - 1:
+/// Read-write storage textures, followed by read-write storage buffers - 2:
+/// Uniform buffers
+///
+/// Note that WebGPU does not differentiate between simultaneous read-write and
+/// non-simultaneous read-write. This means that any storage bind with both
+/// READ & WRITE accesses will be treated as if it were simultaneous. If
+/// simultaneous RW is unsupported, the backend will fall back to write-only.
+///
+/// **Example**
+///
+/// For a compute shader binding 2 of each resource type, the binds should look
+/// like this:
+///
+/// ===wgsl // Sampled textures come first, followed by the sampler, in SDL
+/// slot order.
 ///
 /// \param device a GPU Context.
 /// \param createinfo a struct describing the state of the compute pipeline to
@@ -466,22 +480,41 @@ Pointer<SdlGpuSampler> sdlxCreateGpuSampler(
 ///
 /// ---
 ///
-/// Shader semantics other than system-value semantics do not matter in D3D12.
-/// For ease of use, the SDL implementation assumes that non system-value
-/// semantics will all be `TEXCOORD`. If you are using HLSL as the shader
-/// source language, your vertex semantics should start at `TEXCOORD0` and
-/// increment like so: `TEXCOORD1`, `TEXCOORD2`, etc.
+/// **WGSL (WebGPU Shading Language)**
 ///
-/// If you wish to change the semantic prefix to something other than
-/// `TEXCOORD` you can use
-/// SDL_PROP_GPU_DEVICE_CREATE_D3D12_SEMANTIC_NAME_STRING with
-/// SDL_CreateGPUDeviceWithProperties().
+/// For vertex shaders, use: - Group 0 for samplers, storage textures, and
+/// storage buffers - Group 1 for uniform data
 ///
-/// There are optional properties that can be provided through `props`. These
-/// are the supported properties:
+/// For fragment shaders, use: - Group 2 for samplers, storage textures, and
+/// storage buffers - Group 3 for uniform data
 ///
-/// - `SDL_PROP_GPU_SHADER_CREATE_NAME_STRING`: a name that can be displayed in
-/// debugging tools.
+/// The first resource in a given set must have a `binding` of 0. Additional
+/// resources must appear at consecutive bindings (1, 2, etc), leaving no gaps
+/// in the set.
+///
+/// All sampled textures must come first in the binding order, followed by
+/// their associated sampler, in order of how they are bound via
+/// `SDL_BindGPU*Samplers()`.
+///
+/// All storage textures must come after all samplers and sampled textures in
+/// the binding order, in order of how they are bound via
+/// `SDL_Bind*StorageTextures()`.
+///
+/// All storage buffers must come after all storage textures in the binding
+/// order, in order of how they are bound via `SDL_Bind*StorageBuffers()`.
+///
+/// Note that WebGPU has... odd alignment rules. All types must be aligned to a
+/// power of two, but can be any size. Consult the
+/// [WebGPU spec](https://www.w3.org/TR/WGSL/#alignment-and-size)
+/// for more.
+///
+/// **Example**
+///
+/// If a vertex shader binds 2 samplers, 2 storage textures, 2 storage buffers,
+/// and 2 uniform buffers, its binding layout should look like this:
+///
+/// ===wgsl // Sampled textures come first, followed by the sampler, in SDL
+/// slot order.
 ///
 /// \param device a GPU Context.
 /// \param createinfo a struct describing the state of the shader to create.
@@ -1392,7 +1425,9 @@ void sdlxBindGpuComputeStorageBuffers(
 /// 512 bytes. If they are not, SDL will make a temporary copy of the data that
 /// is properly aligned, but this adds overhead to the transfer process. Apps
 /// can avoid this by aligning their data appropriately, or using a different
-/// GPU backend than Direct3D 12.
+/// GPU backend than Direct3D 12. Note that the WebGPU backend inherits
+/// Direct3D's 256-byte BPR alignment rules, and therefore also presents the
+/// same behaviour.
 ///
 /// \param copy_pass a copy pass handle.
 /// \param source the source transfer buffer with image layout information.
@@ -1672,6 +1707,10 @@ void sdlxBlitGpuTexture(
 /// freed by the user. You MUST NOT call this function from any thread other
 /// than the one that created the window.
 ///
+/// **WARNING**: WebGPU has an edge case in which mapping a transfer buffer
+/// destroys any currently acquired swapchain textures! Always remember to
+/// acquire your swapchain texture AFTER you've mapped your transfer buffers!
+///
 /// \param command_buffer a command buffer.
 /// \param window a window that has been claimed.
 /// \param swapchain_texture a pointer filled in with a swapchain texture
@@ -1754,6 +1793,10 @@ sdlxAcquireGpuSwapchainTexture(
 ///
 /// The swapchain texture is write-only and cannot be used as a sampler or for
 /// another reading operation.
+///
+/// **WARNING**: WebGPU has an edge case in which mapping a transfer buffer
+/// destroys any currently acquired swapchain textures! Always remember to
+/// acquire your swapchain texture AFTER you've mapped your transfer buffers!
 ///
 /// \param command_buffer a command buffer.
 /// \param window a window that has been claimed.

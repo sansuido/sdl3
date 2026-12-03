@@ -4,6 +4,11 @@ extension SdlSurfaceEx on SdlSurface {
   ///
   /// Load a BMP image from a file.
   ///
+  /// This is designed as a convenience function for loading images from trusted
+  /// sources. Crashes or other issues with invalid content should not be
+  /// considered security issues. If you want to load arbitrary images you should
+  /// use an image loading library designed with security in mind.
+  ///
   /// The new surface should be freed with SDL_DestroySurface(). Not doing so
   /// will result in a memory leak.
   ///
@@ -156,6 +161,11 @@ extension SdlSurfacePointerEx on Pointer<SdlSurface> {
 
   ///
   /// Load a BMP image from a seekable SDL data stream.
+  ///
+  /// This is designed as a convenience function for loading images from trusted
+  /// sources. Crashes or other issues with invalid content should not be
+  /// considered security issues. If you want to load arbitrary images you should
+  /// use an image loading library designed with security in mind.
   ///
   /// The new surface should be freed with SDL_DestroySurface(). Not doing so
   /// will result in a memory leak.

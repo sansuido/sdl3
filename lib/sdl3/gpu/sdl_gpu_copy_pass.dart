@@ -15,7 +15,9 @@ extension SdlGpuCopyPassPointerEx on Pointer<SdlGpuCopyPass> {
   /// 512 bytes. If they are not, SDL will make a temporary copy of the data that
   /// is properly aligned, but this adds overhead to the transfer process. Apps
   /// can avoid this by aligning their data appropriately, or using a different
-  /// GPU backend than Direct3D 12.
+  /// GPU backend than Direct3D 12. Note that the WebGPU backend inherits
+  /// Direct3D's 256-byte BPR alignment rules, and therefore also presents the
+  /// same behaviour.
   ///
   /// \param copy_pass a copy pass handle.
   /// \param source the source transfer buffer with image layout information.

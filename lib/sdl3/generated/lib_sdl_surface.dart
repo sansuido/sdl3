@@ -618,6 +618,11 @@ void sdlUnlockSurface(Pointer<SdlSurface> surface) {
 ///
 /// Load a BMP, PNG or JPEG image from a seekable SDL data stream.
 ///
+/// This is designed as a convenience function for loading images from trusted
+/// sources. Crashes or other issues with invalid content should not be
+/// considered security issues. If you want to load arbitrary images you should
+/// use an image loading library designed with security in mind.
+///
 /// The new surface should be freed with SDL_DestroySurface(). Not doing so
 /// will result in a memory leak.
 ///
@@ -653,6 +658,11 @@ Pointer<SdlSurface> sdlLoadSurfaceIo(Pointer<SdlIoStream> src, bool closeio) {
 
 ///
 /// Load a BMP, PNG or JPEG image from a file.
+///
+/// This is designed as a convenience function for loading images from trusted
+/// sources. Crashes or other issues with invalid content should not be
+/// considered security issues. If you want to load arbitrary images you should
+/// use an image loading library designed with security in mind.
 ///
 /// The new surface should be freed with SDL_DestroySurface(). Not doing so
 /// will result in a memory leak.
@@ -691,6 +701,11 @@ Pointer<SdlSurface> sdlLoadSurface(String? file) {
 ///
 /// Load a BMP image from a seekable SDL data stream.
 ///
+/// This is designed as a convenience function for loading images from trusted
+/// sources. Crashes or other issues with invalid content should not be
+/// considered security issues. If you want to load arbitrary images you should
+/// use an image loading library designed with security in mind.
+///
 /// The new surface should be freed with SDL_DestroySurface(). Not doing so
 /// will result in a memory leak.
 ///
@@ -727,6 +742,11 @@ Pointer<SdlSurface> sdlLoadBmpIo(Pointer<SdlIoStream> src, bool closeio) {
 
 ///
 /// Load a BMP image from a file.
+///
+/// This is designed as a convenience function for loading images from trusted
+/// sources. Crashes or other issues with invalid content should not be
+/// considered security issues. If you want to load arbitrary images you should
+/// use an image loading library designed with security in mind.
 ///
 /// The new surface should be freed with SDL_DestroySurface(). Not doing so
 /// will result in a memory leak.
@@ -861,9 +881,10 @@ bool sdlSaveBmp(Pointer<SdlSurface> surface, String? file) {
 ///
 /// Load a PNG image from a seekable SDL data stream.
 ///
-/// This is intended as a convenience function for loading images from trusted
-/// sources. If you want to load arbitrary images you should use libpng or
-/// another image loading library designed with security in mind.
+/// This is designed as a convenience function for loading images from trusted
+/// sources. Crashes or other issues with invalid content should not be
+/// considered security issues. If you want to load arbitrary images you should
+/// use libpng or another image loading library designed with security in mind.
 ///
 /// The new surface should be freed with SDL_DestroySurface(). Not doing so
 /// will result in a memory leak.
@@ -902,9 +923,10 @@ Pointer<SdlSurface> sdlLoadPngIo(Pointer<SdlIoStream> src, bool closeio) {
 ///
 /// Load a PNG image from a file.
 ///
-/// This is intended as a convenience function for loading images from trusted
-/// sources. If you want to load arbitrary images you should use libpng or
-/// another image loading library designed with security in mind.
+/// This is designed as a convenience function for loading images from trusted
+/// sources. Crashes or other issues with invalid content should not be
+/// considered security issues. If you want to load arbitrary images you should
+/// use libpng or another image loading library designed with security in mind.
 ///
 /// The new surface should be freed with SDL_DestroySurface(). Not doing so
 /// will result in a memory leak.
@@ -1027,9 +1049,11 @@ bool sdlSavePng(Pointer<SdlSurface> surface, String? file) {
 ///
 /// Load a JPEG image from a seekable SDL data stream.
 ///
-/// This is intended as a convenience function for loading images from trusted
-/// sources. If you want to load arbitrary images you should use libjpeg or
-/// another image loading library designed with security in mind.
+/// This is designed as a convenience function for loading images from trusted
+/// sources. Crashes or other issues with invalid content should not be
+/// considered security issues. If you want to load arbitrary images you should
+/// use libjpeg or another image loading library designed with security in
+/// mind.
 ///
 /// The new surface should be freed with SDL_DestroySurface(). Not doing so
 /// will result in a memory leak.
@@ -1067,9 +1091,11 @@ Pointer<SdlSurface> sdlLoadJpgIo(Pointer<SdlIoStream> src, bool closeio) {
 ///
 /// Load a JPEG image from a file.
 ///
-/// This is intended as a convenience function for loading images from trusted
-/// sources. If you want to load arbitrary images you should use libjpeg or
-/// another image loading library designed with security in mind.
+/// This is designed as a convenience function for loading images from trusted
+/// sources. Crashes or other issues with invalid content should not be
+/// considered security issues. If you want to load arbitrary images you should
+/// use libjpeg or another image loading library designed with security in
+/// mind.
 ///
 /// The new surface should be freed with SDL_DestroySurface(). Not doing so
 /// will result in a memory leak.

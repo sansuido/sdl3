@@ -507,11 +507,11 @@ typedef SdlStorageInterfaceSpaceRemaining = Uint64 Function(
 // typedef bool (SDLCALL *SDL_WindowsMessageHook)(void *userdata, MSG *msg)
 typedef SdlWindowsMessageHookDart = bool Function(
   Pointer<Void> userdata,
-  Pointer<MSG> msg,
+  Pointer<Msg> msg,
 );
 typedef SdlWindowsMessageHook = Bool Function(
   Pointer<Void> userdata,
-  Pointer<MSG> msg,
+  Pointer<Msg> msg,
 );
 
 // typedef bool (SDLCALL *SDL_X11EventHook)(void *userdata, XEvent *xevent)

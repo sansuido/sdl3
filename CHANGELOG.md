@@ -1,5 +1,14 @@
 # Changelog
 
+## [3.1.7] - 2026-12-03
+- SDL3-2026-11-29
+### Added
+- Added official functions. (sdlWgpuCreateSurface, sdlWgpuDestroySurface)
+### Fixed
+- Fixed inconsistent camelCase naming in some classes.
+### Updated
+- Dart 3.14.1
+
 ## [3.1.6] - 2026-11-27
 - SDL3-2026-11-22
 ### Added

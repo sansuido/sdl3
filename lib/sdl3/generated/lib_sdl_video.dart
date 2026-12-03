@@ -1021,6 +1021,7 @@ Pointer<Pointer<SdlWindow>> sdlGetWindows(Pointer<Int32> count) {
 /// buffer if possible
 /// - `SDL_WINDOW_MOUSE_CAPTURE`: window has mouse captured (unrelated to
 /// MOUSE_GRABBED)
+/// - `SDL_WINDOW_MOUSE_PASSTHROUGH`: window is transparent to mouse input
 /// - `SDL_WINDOW_ALWAYS_ON_TOP`: window should always be above others
 /// - `SDL_WINDOW_UTILITY`: window should be treated as a utility window, not
 /// showing in the task bar and window list
@@ -1279,6 +1280,8 @@ Pointer<SdlWindow> sdlCreatePopupWindow(
 /// its parent
 /// - `SDL_PROP_WINDOW_CREATE_MOUSE_GRABBED_BOOLEAN`: true if the window starts
 /// with grabbed mouse focus
+/// - `SDL_PROP_WINDOW_CREATE_MOUSE_PASSTHROUGH_BOOLEAN`: true if the window
+/// should be transparent to mouse input
 /// - `SDL_PROP_WINDOW_CREATE_OPENGL_BOOLEAN`: true if the window will be used
 /// with OpenGL rendering
 /// - `SDL_PROP_WINDOW_CREATE_PARENT_POINTER`: an SDL_Window that will be the
@@ -3562,6 +3565,43 @@ double sdlGetWindowOpacity(Pointer<SdlWindow> window) {
 }
 
 ///
+/// Enable or disable mouse passthrough for a window.
+///
+/// This will add or remove the window's `SDL_WINDOW_MOUSE_PASSTHROUGH` flag.
+///
+/// When enabled, the window will lose mouse focus and will not get any further
+/// mouse, pen, or touch events (except release events for buttons held down at
+/// the time) and clicks in the window will go through and hit windows behind
+/// it.
+///
+/// \param window the window to set mouse passthrough for.
+/// \param passthrough true to make the window transparent to mouse input,
+/// false to accept mouse input.
+/// \returns true on success or false on failure; call SDL_GetError() for more
+/// information.
+///
+/// \threadsafety This function should only be called on the main thread.
+///
+/// \since This function is available since SDL 3.6.0.
+///
+/// ```c
+/// extern SDL_DECLSPEC bool SDLCALL SDL_SetWindowMousePassthrough(SDL_Window *window, bool passthrough)
+/// ```
+///
+/// See also:
+/// - [SDL_SetWindowMousePassthrough - SDL3 Wiki](https://wiki.libsdl.org/SDL3/SDL_SetWindowMousePassthrough)
+///
+/// {@category video}
+bool sdlSetWindowMousePassthrough(Pointer<SdlWindow> window, bool passthrough) {
+  final sdlSetWindowMousePassthroughLookupFunction = _libSdl
+      .lookupFunction<
+        Bool Function(Pointer<SdlWindow> window, Bool passthrough),
+        bool Function(Pointer<SdlWindow> window, bool passthrough)
+      >('SDL_SetWindowMousePassthrough');
+  return sdlSetWindowMousePassthroughLookupFunction(window, passthrough);
+}
+
+///
 /// Set the window as a child of a parent window.
 ///
 /// If the window is already the child of an existing window, it will be
@@ -4460,11 +4500,24 @@ bool sdlGlGetAttribute(int attr, Pointer<Int32> value) {
 ///
 /// SDL_GLContext is opaque to the application.
 ///
+/// Generally it _should_ be safe to create a context from a background thread,
+/// to be used on that thread, but in case there are platforms that have
+/// trouble with that, the absolute best practice would be:
+///
+/// - Create the context on the main thread.
+/// - Make the current context NULL on the main thread (or set it back to a
+/// different context).
+/// - Make the new context current from the thread that will be using the new
+/// context.
+///
+/// This function is, for now, marked as safe to call from any thread; please
+/// send feedback if this turns out to not be true on a given platform.
+///
 /// \param window the window to associate with the context.
 /// \returns the OpenGL context associated with `window` or NULL on failure;
 /// call SDL_GetError() for more information.
 ///
-/// \threadsafety This function should only be called on the main thread.
+/// \threadsafety It is safe to call this function from any thread.
 ///
 /// \since This function is available since SDL 3.2.0.
 ///

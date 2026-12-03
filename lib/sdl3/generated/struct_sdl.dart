@@ -3220,7 +3220,7 @@ final class SdlSurface extends Struct {
 
 // MSG
 /// {@category system}
-final class MSG extends Opaque {}
+final class Msg extends Opaque {}
 
 // XEvent
 /// {@category system}
