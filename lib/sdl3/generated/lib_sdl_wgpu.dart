@@ -13,8 +13,7 @@ part of '../sdl_wgpu.dart';
 /// \returns true on success or false on failure; call SDL_GetError() for more
 /// information.
 ///
-/// \since This is part of SDL PR #16020, and is therefore not available in
-/// regular SDL.
+/// \since This function is available since SDL 3.6.0.
 ///
 /// \sa SDL_WGPU_DestroySurface
 ///
@@ -52,8 +51,7 @@ bool sdlWgpuCreateSurface(
 ///
 /// \param surface the surface to destroy.
 ///
-/// \since This is part of SDL PR #16020, and is therefore not available in
-/// regular SDL.
+/// \since This function is available since SDL 3.6.0.
 ///
 /// \sa SDL_WGPU_CreateSurface
 ///

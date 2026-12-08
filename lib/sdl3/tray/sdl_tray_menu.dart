@@ -2,6 +2,34 @@ part of '../sdl_tray.dart';
 
 extension SdlTrayMenuPointerEx on Pointer<SdlTrayMenu> {
   ///
+  /// Returns a list of entries in the menu, in order.
+  ///
+  /// \param menu The menu to get entries from.
+  /// \param count An optional pointer to obtain the number of entries in the
+  /// menu.
+  /// \returns a NULL-terminated list of entries within the given menu. The
+  /// pointer becomes invalid when any function that inserts or deletes
+  /// entries in the menu is called.
+  ///
+  /// \threadsafety This function should be called on the thread that created the
+  /// tray.
+  ///
+  /// \since This function is available since SDL 3.2.0.
+  ///
+  /// \sa SDL_RemoveTrayEntry
+  /// \sa SDL_InsertTrayEntryAt
+  ///
+  /// ```c
+  /// extern SDL_DECLSPEC const SDL_TrayEntry ** SDLCALL SDL_GetTrayEntries(SDL_TrayMenu *menu, int *count)
+  /// ```
+  ///
+  /// See also:
+  /// - [SDL_GetTrayEntries - SDL3 Wiki](https://wiki.libsdl.org/SDL3/SDL_GetTrayEntries)
+  ///
+  /// {@category tray}
+  List<Pointer<SdlTrayEntry>> getEntries() => sdlxGetTrayEntries(this);
+
+  ///
   /// Insert a tray entry at a given position.
   ///
   /// If label is NULL, the entry will be a separator. Many functions won't work
@@ -37,6 +65,44 @@ extension SdlTrayMenuPointerEx on Pointer<SdlTrayMenu> {
   /// {@category tray}
   Pointer<SdlTrayEntry> insertEntryAt(int pos, String? label, int flags) =>
       sdlInsertTrayEntryAt(this, pos, label, flags);
+
+  ///
+  /// Sets a callback to be invoked when the menu is opened or closed.
+  ///
+  /// The callback is invoked before the menu is displayed, so it can be used to
+  /// update the menu contents, and again after the menu has closed. This works
+  /// for both tray menus and submenus.
+  ///
+  /// This is not supported on Linux, where the desktop environment doesn't
+  /// reliably report when a menu is opened and closed.
+  ///
+  /// \param menu the menu to be updated.
+  /// \param callback a callback to be invoked when the menu is opened or closed.
+  /// \param userdata an optional pointer to pass extra data to the callback when
+  /// it will be invoked.
+  /// \returns true on success or false on failure; call SDL_GetError() for more
+  /// information.
+  ///
+  /// \threadsafety This function should be called on the thread that created the
+  /// tray.
+  ///
+  /// \since This function is available since SDL 3.6.0.
+  ///
+  /// \sa SDL_GetTraySubmenu
+  /// \sa SDL_TrayMenuOpenCallback
+  ///
+  /// ```c
+  /// extern SDL_DECLSPEC bool SDLCALL SDL_SetTrayMenuOpenCallback(SDL_TrayMenu *menu, SDL_TrayMenuOpenCallback callback, void *userdata)
+  /// ```
+  ///
+  /// See also:
+  /// - [SDL_SetTrayMenuOpenCallback - SDL3 Wiki](https://wiki.libsdl.org/SDL3/SDL_SetTrayMenuOpenCallback)
+  ///
+  /// {@category tray}
+  bool setOpenCallback(
+    Pointer<NativeFunction<SdlTrayMenuOpenCallback>> callback,
+    Pointer<Void> userdata,
+  ) => sdlSetTrayMenuOpenCallback(this, callback, userdata);
 
   ///
   /// Gets the entry for which the menu is a submenu, if the current menu is a

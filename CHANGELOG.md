@@ -1,5 +1,12 @@
 # Changelog
 
+## [3.1.8] - 2026-12-08
+- SDL3-2026-12-06
+### Added
+- Added official functions. (sdlGetTrayIconRect, sdlSetTrayMenuOpenCallback, sdlSetTrayVisible, sdlGetTrayVisible, sdlShowTrayMenu)
+### Fixed
+- Fixed inconsistent camelCase naming in some classes.
+
 ## [3.1.7] - 2026-12-03
 - SDL3-2026-11-29
 ### Added

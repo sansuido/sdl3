@@ -29,6 +29,7 @@ extension SdlWindowEx on SdlWindow {
   /// - `SDL_WINDOW_MOUSE_CAPTURE`: window has mouse captured (unrelated to
   /// MOUSE_GRABBED)
   /// - `SDL_WINDOW_MOUSE_PASSTHROUGH`: window is transparent to mouse input
+  /// (since SDL 3.6.0)
   /// - `SDL_WINDOW_ALWAYS_ON_TOP`: window should always be above others
   /// - `SDL_WINDOW_UTILITY`: window should be treated as a utility window, not
   /// showing in the task bar and window list
@@ -484,11 +485,11 @@ extension SdlWindowPointerEx on Pointer<SdlWindow> {
   /// On OpenHarmony/HarmonyOS:
   ///
   /// - `SDL_PROP_WINDOW_OPENHARMONY_XCOMPONENT_POINTER`: the OH_NativeXComponent
-  /// associated with the window
+  /// associated with the window (since SDL 3.6.0)
   /// - `SDL_PROP_WINDOW_OPENHARMONY_WINDOW_POINTER`: the OHNativeWindow
-  /// associated with the window
+  /// associated with the window (since SDL 3.6.0)
   /// - `SDL_PROP_WINDOW_OPENHARMONY_SURFACE_POINTER`: the EGLSurface associated
-  /// with the window
+  /// with the window (since SDL 3.6.0)
   ///
   /// On iOS:
   ///
@@ -528,9 +529,9 @@ extension SdlWindowPointerEx on Pointer<SdlWindow> {
   /// On QNX:
   ///
   /// - `SDL_PROP_WINDOW_QNX_WINDOW_POINTER`: the screen_window_t associated with
-  /// the window.
+  /// the window. (since SDL 3.6.0)
   /// - `SDL_PROP_WINDOW_QNX_SURFACE_POINTER`: the EGLSurface associated with the
-  /// window
+  /// window (since SDL 3.6.0)
   ///
   /// On Vivante:
   ///
@@ -571,7 +572,7 @@ extension SdlWindowPointerEx on Pointer<SdlWindow> {
   /// SDL_PROP_WINDOW_CREATE_WAYLAND_WINDOW_ID_STRING, and used as an
   /// identifier for session management. Setting this to null or an empty
   /// string ("") before hiding or destroying the window will cause any session
-  /// information associated with the window to be removed
+  /// information associated with the window to be removed (since SDL 3.6.0)
   /// - `SDL_PROP_WINDOW_WAYLAND_XDG_SURFACE_POINTER`: the xdg_surface associated
   /// with the window
   /// - `SDL_PROP_WINDOW_WAYLAND_XDG_TOPLEVEL_POINTER`: the xdg_toplevel role
@@ -583,13 +584,13 @@ extension SdlWindowPointerEx on Pointer<SdlWindow> {
   /// - `SDL_PROP_WINDOW_WAYLAND_XDG_POSITIONER_POINTER`: the xdg_positioner
   /// associated with the window, in popup mode
   /// - `SDL_PROP_WINDOW_WAYLAND_BORDER_INSET_LEFT_NUMBER`: the left border inset
-  /// of the visible window
+  /// of the visible window (since SDL 3.6.0)
   /// - `SDL_PROP_WINDOW_WAYLAND_BORDER_INSET_TOP_NUMBER`: the top border inset
-  /// of the visible window
+  /// of the visible window (since SDL 3.6.0)
   /// - `SDL_PROP_WINDOW_WAYLAND_BORDER_INSET_RIGHT_NUMBER`: the right border
-  /// inset of the visible window
+  /// inset of the visible window (since SDL 3.6.0)
   /// - `SDL_PROP_WINDOW_WAYLAND_BORDER_INSET_BOTTOM_NUMBER`: the bottom border
-  /// inset of the visible window
+  /// inset of the visible window (since SDL 3.6.0)
   ///
   /// On X11:
   ///
@@ -611,7 +612,8 @@ extension SdlWindowPointerEx on Pointer<SdlWindow> {
   ///
   /// - `SDL_PROP_WINDOW_VISIONOS_SETTINGS_STRING`: the current settings of the
   /// window in JSON format, or NULL if the window has standard UIKit behavior.
-  /// SDL_EVENT_WINDOW_SETTINGS_CHANGED is sent when this value changes.
+  /// SDL_EVENT_WINDOW_SETTINGS_CHANGED is sent when this value changes. (since
+  /// SDL 3.6.0)
   ///
   /// \param window the window to query.
   /// \returns a valid property ID on success or 0 on failure; call
@@ -724,7 +726,8 @@ extension SdlWindowPointerEx on Pointer<SdlWindow> {
   /// used instead.
   ///
   /// \param window the window to change.
-  /// \param icon an SDL_Surface structure containing the icon for the window.
+  /// \param icon an SDL_Surface structure containing the icon for the window, or
+  /// NULL to restore the default icon.
   /// \returns true on success or false on failure; call SDL_GetError() for more
   /// information.
   ///

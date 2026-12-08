@@ -1,4 +1,4 @@
 
 # CategoryWGPU
 
-Experimental video support for WebGPU.
+Video support for WebGPU.

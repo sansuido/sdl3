@@ -2765,7 +2765,7 @@ final class SdlLocale extends Struct {
 
 // HINSTANCE
 /// {@category main_impl}
-final class HINSTANCE extends Opaque {}
+final class Hinstance extends Opaque {}
 
 // SDL_MessageBoxButtonData
 /// {@category messagebox}

@@ -1,4 +1,4 @@
-// ignore_for_file: comment_references
+// ignore_for_file: unintended_html_in_doc_comment, comment_references
 
 part of '../sdl_gpu.dart';
 
@@ -369,10 +369,12 @@ extension SdlGpuDevicePointerEx on Pointer<SdlGpuDevice> {
   ///
   /// **WGSL (WebGPU Shading Language)**
   ///
-  /// For WGSL, use the following order: - 0: Sampled textures, followed by
-  /// read-only storage textures, followed by read-only storage buffers - 1:
-  /// Read-write storage textures, followed by read-write storage buffers - 2:
-  /// Uniform buffers
+  /// For WGSL, use the following order:
+  ///
+  /// - 0: Sampled textures, followed by read-only storage textures, followed by
+  /// read-only storage buffers
+  /// - 1: Read-write storage textures, followed by read-write storage buffers
+  /// - 2: Uniform buffers
   ///
   /// Note that WebGPU does not differentiate between simultaneous read-write and
   /// non-simultaneous read-write. This means that any storage bind with both
@@ -384,8 +386,37 @@ extension SdlGpuDevicePointerEx on Pointer<SdlGpuDevice> {
   /// For a compute shader binding 2 of each resource type, the binds should look
   /// like this:
   ///
-  /// ===wgsl // Sampled textures come first, followed by the sampler, in SDL
-  /// slot order.
+  /// ===wgsl
+  /// // Sampled textures come first, followed by the sampler, in SDL slot order.
+  /// \@group(0) \@binding(0) var sampledTextureBoundToSlot0: ...
+  /// \@group(0) \@binding(1) var samplerBoundToSlot0: sampler
+  /// \@group(0) \@binding(2) var sampledTextureBoundToSlot1: ...
+  /// \@group(0) \@binding(3) var samplerBoundToSlot1: sampler
+  /// // Any read-only storage textures come next, in SDL slot order.
+  /// \@group(0) \@binding(4) var readOnlyStorageTextureBoundToSlot0: ...
+  /// \@group(0) \@binding(5) var readOnlyStorageTextureBoundToSlot1: ...
+  /// // Any read-only storage buffers come next, in SDL slot order.
+  /// \@group(0) \@binding(6) var<storage, ...> readOnlyStorageBufferBoundToSlot0: ...
+  /// \@group(0) \@binding(7) var<storage, ...> readOnlyStorageBufferBoundToSlot1: ...
+  /// // Read-write storage textures and buffers have their own bind group.
+  /// // Read-write storage textures go first, in SDL slot order.
+  /// \@group(1) \@binding(0) var readWriteStorageTextureBoundToSlot0: ...
+  /// \@group(1) \@binding(1) var readWriteStorageTextureBoundToSlot1: ...
+  /// // Any read-write storage textures come next, in SDL slot order.
+  /// \@group(1) \@binding(2) var<storage, ...> readWriteStorageBufferBoundToSlot0: ...
+  /// \@group(1) \@binding(3) var<storage, ...> readWriteStorageBufferBoundToSlot1: ...
+  /// // Any uniform buffers are in their own set, in SDL slot order.
+  /// \@group(2) \@binding(0) var<uniform> uniformBufferBoundToSlot0: ...
+  /// \@group(2) \@binding(1) var<uniform> uniformBufferBoundToSlot1: ...
+  /// ===
+  ///
+  /// ---
+  ///
+  /// There are optional properties that can be provided through `props`. These
+  /// are the supported properties:
+  ///
+  /// - `SDL_PROP_GPU_COMPUTEPIPELINE_CREATE_NAME_STRING`: a name that can be
+  /// displayed in debugging tools.
   ///
   /// \param device a GPU Context.
   /// \param createinfo a struct describing the state of the compute pipeline to
@@ -671,8 +702,41 @@ extension SdlGpuDevicePointerEx on Pointer<SdlGpuDevice> {
   /// If a vertex shader binds 2 samplers, 2 storage textures, 2 storage buffers,
   /// and 2 uniform buffers, its binding layout should look like this:
   ///
-  /// ===wgsl // Sampled textures come first, followed by the sampler, in SDL
-  /// slot order.
+  /// ===wgsl
+  /// // Sampled textures come first, followed by the sampler, in SDL slot order.
+  /// \@group(0) \@binding(0) var sampledTextureBoundToSlot0: ...
+  /// \@group(0) \@binding(1) var samplerBoundToSlot0: sampler
+  /// \@group(0) \@binding(2) var sampledTextureBoundToSlot1: ...
+  /// \@group(0) \@binding(3) var samplerBoundToSlot1: sampler
+  /// // Any storage textures come next, in SDL slot order.
+  /// \@group(0) \@binding(4) var storageTextureBoundToSlot0: ...
+  /// \@group(0) \@binding(5) var storageTextureBoundToSlot1: ...
+  /// // Any storage buffers come next, in SDL slot order.
+  /// \@group(0) \@binding(6) var<storage, ...> storageBufferBoundToSlot0: ...
+  /// \@group(0) \@binding(7) var<storage, ...> storageBufferBoundToSlot1: ...
+  /// // Any uniform buffers are in their own set, in SDL slot order.
+  /// \@group(1) \@binding(0) var<uniform> uniformBufferBoundToSlot0: ...
+  /// \@group(1) \@binding(1) var<uniform> uniformBufferBoundToSlot1: ...
+  /// ===
+  ///
+  /// ---
+  ///
+  /// Shader semantics other than system-value semantics do not matter in D3D12.
+  /// For ease of use, the SDL implementation assumes that non system-value
+  /// semantics will all be `TEXCOORD`. If you are using HLSL as the shader
+  /// source language, your vertex semantics should start at `TEXCOORD0` and
+  /// increment like so: `TEXCOORD1`, `TEXCOORD2`, etc.
+  ///
+  /// If you wish to change the semantic prefix to something other than
+  /// `TEXCOORD` you can use
+  /// SDL_PROP_GPU_DEVICE_CREATE_D3D12_SEMANTIC_NAME_STRING with
+  /// SDL_CreateGPUDeviceWithProperties().
+  ///
+  /// There are optional properties that can be provided through `props`. These
+  /// are the supported properties:
+  ///
+  /// - `SDL_PROP_GPU_SHADER_CREATE_NAME_STRING`: a name that can be displayed in
+  /// debugging tools.
   ///
   /// \param device a GPU Context.
   /// \param createinfo a struct describing the state of the shader to create.

@@ -12277,21 +12277,21 @@ late Pointer<NativeFunction<Void Function()>> _glDebugMessageCallback;
 /// ```
 /// {@category opengl_glext}
 void glDebugMessageCallback(
-  Pointer<NativeFunction<GLDEBUGPROC>> callback,
+  Pointer<NativeFunction<Gldebugproc>> callback,
   Pointer<Void> userParam,
 ) {
   final glDebugMessageCallbackAsFunction = _glDebugMessageCallback
       .cast<
         NativeFunction<
           Void Function(
-            Pointer<NativeFunction<GLDEBUGPROC>> callback,
+            Pointer<NativeFunction<Gldebugproc>> callback,
             Pointer<Void> userParam,
           )
         >
       >()
       .asFunction<
         void Function(
-          Pointer<NativeFunction<GLDEBUGPROC>> callback,
+          Pointer<NativeFunction<Gldebugproc>> callback,
           Pointer<Void> userParam,
         )
       >();
@@ -17400,21 +17400,21 @@ late Pointer<NativeFunction<Void Function()>> _glDebugMessageCallbackArb;
 /// ```
 /// {@category opengl_glext}
 void glDebugMessageCallbackArb(
-  Pointer<NativeFunction<GLDEBUGPROCARB>> callback,
+  Pointer<NativeFunction<Gldebugprocarb>> callback,
   Pointer<Void> userParam,
 ) {
   final glDebugMessageCallbackArbAsFunction = _glDebugMessageCallbackArb
       .cast<
         NativeFunction<
           Void Function(
-            Pointer<NativeFunction<GLDEBUGPROCARB>> callback,
+            Pointer<NativeFunction<Gldebugprocarb>> callback,
             Pointer<Void> userParam,
           )
         >
       >()
       .asFunction<
         void Function(
-          Pointer<NativeFunction<GLDEBUGPROCARB>> callback,
+          Pointer<NativeFunction<Gldebugprocarb>> callback,
           Pointer<Void> userParam,
         )
       >();
@@ -25797,21 +25797,21 @@ late Pointer<NativeFunction<Void Function()>> _glDebugMessageCallbackAmd;
 /// ```
 /// {@category opengl_glext}
 void glDebugMessageCallbackAmd(
-  Pointer<NativeFunction<GLDEBUGPROCAMD>> callback,
+  Pointer<NativeFunction<Gldebugprocamd>> callback,
   Pointer<Void> userParam,
 ) {
   final glDebugMessageCallbackAmdAsFunction = _glDebugMessageCallbackAmd
       .cast<
         NativeFunction<
           Void Function(
-            Pointer<NativeFunction<GLDEBUGPROCAMD>> callback,
+            Pointer<NativeFunction<Gldebugprocamd>> callback,
             Pointer<Void> userParam,
           )
         >
       >()
       .asFunction<
         void Function(
-          Pointer<NativeFunction<GLDEBUGPROCAMD>> callback,
+          Pointer<NativeFunction<Gldebugprocamd>> callback,
           Pointer<Void> userParam,
         )
       >();
@@ -50749,17 +50749,17 @@ late Pointer<NativeFunction<Void Function()>> _glGetVkProcAddrNv;
 /// GLAPI GLVULKANPROCNV APIENTRY glGetVkProcAddrNV (const GLchar *name)
 /// ```
 /// {@category opengl_glext}
-Pointer<NativeFunction<GLVULKANPROCNV>> glGetVkProcAddrNv(String name) {
+Pointer<NativeFunction<Glvulkanprocnv>> glGetVkProcAddrNv(String name) {
   final glGetVkProcAddrNvAsFunction = _glGetVkProcAddrNv
       .cast<
         NativeFunction<
-          Pointer<NativeFunction<GLVULKANPROCNV>> Function(
+          Pointer<NativeFunction<Glvulkanprocnv>> Function(
             Pointer<ffi.Utf8> name,
           )
         >
       >()
       .asFunction<
-        Pointer<NativeFunction<GLVULKANPROCNV>> Function(Pointer<ffi.Utf8> name)
+        Pointer<NativeFunction<Glvulkanprocnv>> Function(Pointer<ffi.Utf8> name)
       >();
   final namePointer = name.toNativeUtf8();
   final result = glGetVkProcAddrNvAsFunction(namePointer);

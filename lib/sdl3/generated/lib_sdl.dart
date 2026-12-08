@@ -594,14 +594,28 @@ typedef SdlTrayCallback = Void Function(
   Pointer<SdlTrayEntry> entry,
 );
 
-// typedef bool (SDLCALL *SDL_TrayClickCallback)(void *userdata, SDL_Tray *tray)
-typedef SdlTrayClickCallbackDart = bool Function(
+// typedef void (SDLCALL *SDL_TrayMenuOpenCallback)(void *userdata, SDL_TrayMenu *menu, bool open)
+typedef SdlTrayMenuOpenCallbackDart = void Function(
   Pointer<Void> userdata,
-  Pointer<SdlTray> tray,
+  Pointer<SdlTrayMenu> menu,
+  bool open,
 );
-typedef SdlTrayClickCallback = Bool Function(
+typedef SdlTrayMenuOpenCallback = Void Function(
+  Pointer<Void> userdata,
+  Pointer<SdlTrayMenu> menu,
+  Bool open,
+);
+
+// typedef void (SDLCALL *SDL_TrayActivateCallback)(void *userdata, SDL_Tray *tray, const SDL_FPoint *position)
+typedef SdlTrayActivateCallbackDart = void Function(
   Pointer<Void> userdata,
   Pointer<SdlTray> tray,
+  Pointer<SdlFPoint> position,
+);
+typedef SdlTrayActivateCallback = Void Function(
+  Pointer<Void> userdata,
+  Pointer<SdlTray> tray,
+  Pointer<SdlFPoint> position,
 );
 
 // typedef SDL_EGLAttrib *(SDLCALL *SDL_EGLAttribArrayCallback)(void *userdata)
