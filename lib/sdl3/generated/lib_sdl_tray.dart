@@ -9,9 +9,13 @@ part of '../sdl_tray.dart';
 /// feel like it clutters their interface.
 ///
 /// You should set the SDL_PROP_APP_METADATA_IDENTIFIER_STRING property to
-/// ensure correct behaviour on some platforms like Linux.
+/// ensure correct behaviour on some platforms like Linux. Some desktop
+/// environments also show SDL_PROP_APP_METADATA_NAME_STRING as the name of the
+/// tray icon.
 ///
-/// Using tray icons require the video subsystem.
+/// If you add alternate images to the icon with
+/// SDL_AddSurfaceAlternateImage(), SDL will use the size closest to the one
+/// requested by the system.
 ///
 /// \param icon a surface to be used as icon. May be NULL.
 /// \param tooltip a tooltip to be displayed when the mouse hovers the icon in
@@ -22,6 +26,7 @@ part of '../sdl_tray.dart';
 ///
 /// \since This function is available since SDL 3.2.0.
 ///
+/// \sa SDL_AddSurfaceAlternateImage
 /// \sa SDL_CreateTrayWithProperties
 /// \sa SDL_CreateTrayMenu
 /// \sa SDL_GetTrayMenu
@@ -61,14 +66,16 @@ Pointer<SdlTray> sdlCreateTray(Pointer<SdlSurface> icon, String? tooltip) {
 /// feel like it clutters their interface.
 ///
 /// You should set the SDL_PROP_APP_METADATA_IDENTIFIER_STRING property to
-/// ensure correct behaviour on some platforms like Linux.
-///
-/// Using tray icons require the video subsystem.
+/// ensure correct behaviour on some platforms like Linux. Some desktop
+/// environments also show SDL_PROP_APP_METADATA_NAME_STRING as the name of the
+/// tray icon.
 ///
 /// These are the supported properties:
 ///
 /// - `SDL_PROP_TRAY_CREATE_ICON_POINTER`: an SDL_Surface to be used as the
-/// tray icon. May be NULL.
+/// tray icon. May be NULL. If you add alternate images to the icon with
+/// SDL_AddSurfaceAlternateImage(), SDL will use the size closest to the one
+/// requested by the system.
 /// - `SDL_PROP_TRAY_CREATE_TOOLTIP_STRING`: a tooltip to be displayed when the
 /// mouse hovers the icon in UTF-8 encoding. Not supported on all platforms.
 /// May be NULL.
@@ -124,6 +131,10 @@ Pointer<SdlTray> sdlCreateTrayWithProperties(int props) {
 ///
 /// Updates the system tray icon's icon.
 ///
+/// If you add alternate images to the icon with
+/// SDL_AddSurfaceAlternateImage(), SDL will use the size closest to the one
+/// requested by the system.
+///
 /// \param tray the tray icon to be updated.
 /// \param icon the new icon. May be NULL.
 ///
@@ -132,6 +143,7 @@ Pointer<SdlTray> sdlCreateTrayWithProperties(int props) {
 ///
 /// \since This function is available since SDL 3.2.0.
 ///
+/// \sa SDL_AddSurfaceAlternateImage
 /// \sa SDL_CreateTray
 ///
 /// ```c

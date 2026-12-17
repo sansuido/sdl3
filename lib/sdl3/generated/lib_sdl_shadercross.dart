@@ -2,10 +2,17 @@
 part of '../sdl_shadercross.dart';
 
 ///
-/// Initializes SDL_shadercross
+/// Initializes SDL_shadercross.
+///
+/// This must be called before using any other SDL_shadercross functions.
+///
+/// \returns true on success, false otherwise.
 ///
 /// \threadsafety This should only be called once, from a single thread.
-/// \returns true on success, false otherwise.
+///
+/// \since This function is available since SDL_shadercross 3.0.0.
+///
+/// \sa SDL_ShaderCross_Quit
 ///
 /// ```c
 /// extern SDL_DECLSPEC bool SDLCALL SDL_ShaderCross_Init(void)
@@ -22,9 +29,15 @@ bool sdlShaderCrossInit() {
 }
 
 ///
-/// De-initializes SDL_shadercross
+/// Deinitializes SDL_shadercross.
+///
+/// This must be called last, when the app is done using SDL_shadercross.
 ///
 /// \threadsafety This should only be called once, from a single thread.
+///
+/// \since This function is available since SDL_shadercross 3.0.0.
+///
+/// \sa SDL_ShaderCross_Init
 ///
 /// ```c
 /// extern SDL_DECLSPEC void SDLCALL SDL_ShaderCross_Quit(void)
@@ -41,10 +54,13 @@ void sdlShaderCrossQuit() {
 }
 
 ///
-/// Get the supported shader formats that SPIRV cross-compilation can output
+/// Get the supported shader formats that SPIRV cross-compilation can output.
+///
+/// \returns GPU shader formats supported by SPIRV cross-compilation.
 ///
 /// \threadsafety It is safe to call this function from any thread.
-/// \returns GPU shader formats supported by SPIRV cross-compilation.
+///
+/// \since This function is available since SDL_shadercross 3.0.0.
 ///
 /// ```c
 /// extern SDL_DECLSPEC SDL_GPUShaderFormat SDLCALL SDL_ShaderCross_GetSPIRVShaderFormats(void)
@@ -69,10 +85,13 @@ int sdlShaderCrossGetSpirvShaderFormats() {
 ///
 /// These are the optional properties that can be used:
 ///
-/// - `SDL_SHADERCROSS_PROP_SPIRV_MSL_VERSION_STRING`: specifies the MSL version that should be emitted. Defaults to 1.2.0.
+/// - `SDL_SHADERCROSS_PROP_SPIRV_MSL_VERSION_STRING`: specifies the MSL
+/// version that should be emitted. Defaults to 1.2.0.
 ///
 /// \param info a struct describing the shader to transpile.
 /// \returns an SDL_malloc'd string containing MSL code.
+///
+/// \since This function is available since SDL_shadercross 3.0.0.
 ///
 /// ```c
 /// extern SDL_DECLSPEC void * SDLCALL SDL_ShaderCross_TranspileMSLFromSPIRV( const SDL_ShaderCross_SPIRV_Info *info)
@@ -100,10 +119,13 @@ Pointer<Void> sdlShaderCrossTranspileMslFromSpirv(
 ///
 /// These are the optional properties that can be used:
 ///
-/// - `SDL_SHADERCROSS_PROP_SPIRV_PSSL_COMPATIBILITY_BOOLEAN`: generates PSSL-compatible shader.
+/// - `SDL_SHADERCROSS_PROP_SPIRV_PSSL_COMPATIBILITY_BOOLEAN`: generates
+/// PSSL-compatible shader.
 ///
 /// \param info a struct describing the shader to transpile.
 /// \returns an SDL_malloc'd string containing HLSL code.
+///
+/// \since This function is available since SDL_shadercross 3.0.0.
 ///
 /// ```c
 /// extern SDL_DECLSPEC void * SDLCALL SDL_ShaderCross_TranspileHLSLFromSPIRV( const SDL_ShaderCross_SPIRV_Info *info)
@@ -132,6 +154,8 @@ Pointer<Void> sdlShaderCrossTranspileHlslFromSpirv(
 /// \param info a struct describing the shader to transpile.
 /// \param size filled in with the bytecode buffer size.
 /// \returns an SDL_malloc'd buffer containing DXBC bytecode.
+///
+/// \since This function is available since SDL_shadercross 3.0.0.
 ///
 /// ```c
 /// extern SDL_DECLSPEC void * SDLCALL SDL_ShaderCross_CompileDXBCFromSPIRV( const SDL_ShaderCross_SPIRV_Info *info, size_t *size)
@@ -168,6 +192,8 @@ Pointer<Void> sdlShaderCrossCompileDxbcFromSpirv(
 /// \param size filled in with the bytecode buffer size.
 /// \returns an SDL_malloc'd buffer containing DXIL bytecode.
 ///
+/// \since This function is available since SDL_shadercross 3.0.0.
+///
 /// ```c
 /// extern SDL_DECLSPEC void * SDLCALL SDL_ShaderCross_CompileDXILFromSPIRV( const SDL_ShaderCross_SPIRV_Info *info, size_t *size)
 /// ```
@@ -195,15 +221,22 @@ Pointer<Void> sdlShaderCrossCompileDxilFromSpirv(
 }
 
 ///
-/// Compile an SDL GPU shader from SPIRV code. If your shader source is HLSL, you should obtain SPIR-V bytecode from SDL_ShaderCross_CompileSPIRVFromHLSL().
+/// Compile an SDL GPU shader from SPIRV code.
+///
+/// If your shader source is HLSL, you should obtain SPIR-V bytecode from
+/// SDL_ShaderCross_CompileSPIRVFromHLSL().
 ///
 /// \param device the SDL GPU device.
 /// \param info a struct describing the shader to transpile.
-/// \param resource_info a struct describing resource info of the shader. Can be obtained from SDL_ShaderCross_ReflectGraphicsSPIRV().
+/// \param resource_info a struct describing resource info of the shader. Can
+/// be obtained from
+/// SDL_ShaderCross_ReflectGraphicsSPIRV().
 /// \param props a properties object filled in with extra shader metadata.
 /// \returns a compiled SDL_GPUShader.
 ///
 /// \threadsafety It is safe to call this function from any thread.
+///
+/// \since This function is available since SDL_shadercross 3.0.0.
 ///
 /// ```c
 /// extern SDL_DECLSPEC SDL_GPUShader * SDLCALL SDL_ShaderCross_CompileGraphicsShaderFromSPIRV( SDL_GPUDevice *device, const SDL_ShaderCross_SPIRV_Info *info, const SDL_ShaderCross_GraphicsShaderResourceInfo *resource_info, SDL_PropertiesID props)
@@ -243,15 +276,21 @@ Pointer<SdlGpuShader> sdlShaderCrossCompileGraphicsShaderFromSpirv(
 }
 
 ///
-/// Compile an SDL GPU compute pipeline from SPIRV code. If your shader source is HLSL, you should obtain SPIR-V bytecode from SDL_ShaderCross_CompileSPIRVFromHLSL().
+/// Compile an SDL GPU compute pipeline from SPIRV code.
+///
+/// If your shader source is HLSL, you should obtain SPIR-V bytecode from
+/// SDL_ShaderCross_CompileSPIRVFromHLSL().
 ///
 /// \param device the SDL GPU device.
 /// \param info a struct describing the shader to transpile.
-/// \param metadata a struct describing shader metadata. Can be obtained from SDL_ShaderCross_ReflectComputeSPIRV().
+/// \param metadata a struct describing shader metadata. Can be obtained from
+/// SDL_ShaderCross_ReflectComputeSPIRV().
 /// \param props a properties object filled in with extra shader metadata.
 /// \returns a compiled SDL_GPUComputePipeline.
 ///
 /// \threadsafety It is safe to call this function from any thread.
+///
+/// \since This function is available since SDL_shadercross 3.0.0.
 ///
 /// ```c
 /// extern SDL_DECLSPEC SDL_GPUComputePipeline * SDLCALL SDL_ShaderCross_CompileComputePipelineFromSPIRV( SDL_GPUDevice *device, const SDL_ShaderCross_SPIRV_Info *info, const SDL_ShaderCross_ComputePipelineMetadata *metadata, SDL_PropertiesID props)
@@ -291,14 +330,22 @@ Pointer<SdlGpuComputePipeline> sdlShaderCrossCompileComputePipelineFromSpirv(
 }
 
 ///
-/// Reflect graphics shader info from SPIRV code. If your shader source is HLSL, you should obtain SPIR-V bytecode from SDL_ShaderCross_CompileSPIRVFromHLSL(). This must be freed with SDL_free() when you are done with the metadata.
+/// Reflect graphics shader info from SPIRV code.
+///
+/// If your shader source is HLSL, you should obtain SPIR-V bytecode from
+/// SDL_ShaderCross_CompileSPIRVFromHLSL().
+///
+/// You must SDL_free the returned pointer when you are done with it.
 ///
 /// \param bytecode the SPIRV bytecode.
 /// \param bytecode_size the length of the SPIRV bytecode.
-/// \param props a properties object filled in with extra shader metadata, provided by the user.
-/// \returns A metadata struct on success, NULL otherwise. The struct must be free'd when it is no longer needed.
+/// \param props a properties object filled in with extra shader metadata,
+/// provided by the user.
+/// \returns a metadata struct on success, NULL otherwise.
 ///
 /// \threadsafety It is safe to call this function from any thread.
+///
+/// \since This function is available since SDL_shadercross 3.0.0.
 ///
 /// ```c
 /// extern SDL_DECLSPEC SDL_ShaderCross_GraphicsShaderMetadata * SDLCALL SDL_ShaderCross_ReflectGraphicsSPIRV( const Uint8 *bytecode, size_t bytecode_size, SDL_PropertiesID props)
@@ -335,14 +382,22 @@ sdlShaderCrossReflectGraphicsSpirv(
 }
 
 ///
-/// Reflect compute pipeline info from SPIRV code. If your shader source is HLSL, you should obtain SPIR-V bytecode from SDL_ShaderCross_CompileSPIRVFromHLSL(). This must be freed with SDL_free() when you are done with the metadata.
+/// Reflect compute pipeline info from SPIRV code.
+///
+/// If your shader source is HLSL, you should obtain SPIR-V bytecode from
+/// SDL_ShaderCross_CompileSPIRVFromHLSL().
+///
+/// You must SDL_free the returned pointer when you are done with it.
 ///
 /// \param bytecode the SPIRV bytecode.
 /// \param bytecode_size the length of the SPIRV bytecode.
-/// \param props a properties object filled in with extra shader metadata, provided by the user.
-/// \returns A metadata struct on success, NULL otherwise.
+/// \param props a properties object filled in with extra shader metadata,
+/// provided by the user.
+/// \returns a metadata struct on success, NULL otherwise.
 ///
 /// \threadsafety It is safe to call this function from any thread.
+///
+/// \since This function is available since SDL_shadercross 3.0.0.
 ///
 /// ```c
 /// extern SDL_DECLSPEC SDL_ShaderCross_ComputePipelineMetadata * SDLCALL SDL_ShaderCross_ReflectComputeSPIRV( const Uint8 *bytecode, size_t bytecode_size, SDL_PropertiesID props)
@@ -385,6 +440,8 @@ sdlShaderCrossReflectComputeSpirv(
 ///
 /// \threadsafety It is safe to call this function from any thread.
 ///
+/// \since This function is available since SDL_shadercross 3.0.0.
+///
 /// ```c
 /// extern SDL_DECLSPEC SDL_GPUShaderFormat SDLCALL SDL_ShaderCross_GetHLSLShaderFormats(void)
 /// ```
@@ -408,16 +465,25 @@ int sdlShaderCrossGetHlslShaderFormats() {
 ///
 /// These are the optional properties that can be used:
 ///
-/// - `SDL_SHADERCROSS_PROP_SHADER_DEBUG_ENABLE_BOOLEAN`: allows debug info to be emitted when relevant. Should only be used with debugging tools like Renderdoc.
-/// - `SDL_SHADERCROSS_PROP_SHADER_DEBUG_NAME_STRING`: a UTF-8 name to be used with the shader. Relevant for use with debugging tools like Renderdoc.
-/// - `SDL_SHADERCROSS_PROP_SHADER_CULL_UNUSED_BINDINGS_BOOLEAN`: When true, indicates that the compiler should cull unused shader resources. This behavior is disabled by default.
-/// - `SDL_SHADERCROSS_PROP_HLSL_SKIP_SPIRV_ROUNDTRIP_BOOLEAN`: When true, the SPIRV roundtrip is skipped. This behavior is disabled by default. Do not use this property if your shader uses Structured Buffers.
+/// - `SDL_SHADERCROSS_PROP_SHADER_DEBUG_ENABLE_BOOLEAN`: allows debug info to
+/// be emitted when relevant. Should only be used with debugging tools like
+/// Renderdoc.
+/// - `SDL_SHADERCROSS_PROP_SHADER_DEBUG_NAME_STRING`: a UTF-8 name to be used
+/// with the shader. Relevant for use with debugging tools like Renderdoc.
+/// - `SDL_SHADERCROSS_PROP_SHADER_CULL_UNUSED_BINDINGS_BOOLEAN`: When true,
+/// indicates that the compiler should cull unused shader resources. This
+/// behavior is disabled by default.
+/// - `SDL_SHADERCROSS_PROP_HLSL_SKIP_SPIRV_ROUNDTRIP_BOOLEAN`: When true, the
+/// SPIRV roundtrip is skipped. This behavior is disabled by default. Do not
+/// use this property if your shader uses Structured Buffers.
 ///
 /// \param info a struct describing the shader to transpile.
 /// \param size filled in with the bytecode buffer size.
 /// \returns an SDL_malloc'd buffer containing DXBC bytecode.
 ///
 /// \threadsafety It is safe to call this function from any thread.
+///
+/// \since This function is available since SDL_shadercross 3.0.0.
 ///
 /// ```c
 /// extern SDL_DECLSPEC void * SDLCALL SDL_ShaderCross_CompileDXBCFromHLSL( const SDL_ShaderCross_HLSL_Info *info, size_t *size)
@@ -452,16 +518,25 @@ Pointer<Void> sdlShaderCrossCompileDxbcFromHlsl(
 ///
 /// These are the optional properties that can be used:
 ///
-/// - `SDL_SHADERCROSS_PROP_SHADER_DEBUG_ENABLE_BOOLEAN`: allows debug info to be emitted when relevant. Should only be used with debugging tools like Renderdoc.
-/// - `SDL_SHADERCROSS_PROP_SHADER_DEBUG_NAME_STRING`: a UTF-8 name to be used with the shader. Relevant for use with debugging tools like Renderdoc.
-/// - `SDL_SHADERCROSS_PROP_SHADER_CULL_UNUSED_BINDINGS_BOOLEAN`: when true, indicates that the compiler should cull unused shader resources. This behavior is disabled by default.
-/// - `SDL_SHADERCROSS_PROP_HLSL_SKIP_SPIRV_ROUNDTRIP_BOOLEAN`: when true, the SPIRV roundtrip is skipped. This behavior is disabled by default. Do not use this property if your shader uses Structured Buffers.
+/// - `SDL_SHADERCROSS_PROP_SHADER_DEBUG_ENABLE_BOOLEAN`: allows debug info to
+/// be emitted when relevant. Should only be used with debugging tools like
+/// Renderdoc.
+/// - `SDL_SHADERCROSS_PROP_SHADER_DEBUG_NAME_STRING`: a UTF-8 name to be used
+/// with the shader. Relevant for use with debugging tools like Renderdoc.
+/// - `SDL_SHADERCROSS_PROP_SHADER_CULL_UNUSED_BINDINGS_BOOLEAN`: when true,
+/// indicates that the compiler should cull unused shader resources. This
+/// behavior is disabled by default.
+/// - `SDL_SHADERCROSS_PROP_HLSL_SKIP_SPIRV_ROUNDTRIP_BOOLEAN`: when true, the
+/// SPIRV roundtrip is skipped. This behavior is disabled by default. Do not
+/// use this property if your shader uses Structured Buffers.
 ///
 /// \param info a struct describing the shader to transpile.
 /// \param size filled in with the bytecode buffer size.
 /// \returns an SDL_malloc'd buffer containing DXIL bytecode.
 ///
 /// \threadsafety It is safe to call this function from any thread.
+///
+/// \since This function is available since SDL_shadercross 3.0.0.
 ///
 /// ```c
 /// extern SDL_DECLSPEC void * SDLCALL SDL_ShaderCross_CompileDXILFromHLSL( const SDL_ShaderCross_HLSL_Info *info, size_t *size)
@@ -496,15 +571,25 @@ Pointer<Void> sdlShaderCrossCompileDxilFromHlsl(
 ///
 /// These are the optional properties that can be used:
 ///
-/// - `SDL_SHADERCROSS_PROP_SHADER_DEBUG_ENABLE_BOOLEAN`: allows debug info to be emitted when relevant. Should only be used with debugging tools like Renderdoc.
-/// - `SDL_SHADERCROSS_PROP_SHADER_DEBUG_NAME_STRING`: a UTF-8 name to be used with the shader. Relevant for use with debugging tools like Renderdoc.
-/// - `SDL_SHADERCROSS_PROP_SHADER_CULL_UNUSED_BINDINGS_BOOLEAN`: when true, indicates that the compiler should cull unused shader resources. This behavior is disabled by default.
+/// - `SDL_SHADERCROSS_PROP_SHADER_DEBUG_ENABLE_BOOLEAN`: allows debug info to
+/// be emitted when relevant. Should only be used with debugging tools like
+/// Renderdoc.
+/// - `SDL_SHADERCROSS_PROP_SHADER_DEBUG_NAME_STRING`: a UTF-8 name to be used
+/// with the shader. Relevant for use with debugging tools like Renderdoc.
+/// - `SDL_SHADERCROSS_PROP_SHADER_CULL_UNUSED_BINDINGS_BOOLEAN`: when true,
+/// indicates that the compiler should cull unused shader resources. This
+/// behavior is disabled by default.
 ///
 /// \param info a struct describing the shader to transpile.
 /// \param size filled in with the bytecode buffer size.
 /// \returns an SDL_malloc'd buffer containing SPIRV bytecode.
 ///
 /// \threadsafety It is safe to call this function from any thread.
+///
+/// \since This function is available since SDL_shadercross 3.0.0.
+///
+/// \sa SDL_ShaderCross_CompileDXBCFromHLSL
+/// \sa SDL_ShaderCross_CompileDXILFromHLSL
 ///
 /// ```c
 /// extern SDL_DECLSPEC void * SDLCALL SDL_ShaderCross_CompileSPIRVFromHLSL( const SDL_ShaderCross_HLSL_Info *info, size_t *size)
